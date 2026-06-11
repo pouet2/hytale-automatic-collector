@@ -1,0 +1,768 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/C:/Users/tmpac/.gradle/wrapper/dists/gradle-9.2.0-bin/11i5gvueggl8a5cioxuftxrik/gradle-9.2.0/lib/native-platform-0.22-milestone-29.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Initialized native services in: C:\Users\tmpac\.gradle\native
+Initialized jansi services in: C:\Users\tmpac\.gradle\native
+The client will now receive all logging from the daemon (pid: 29004). The daemon log file: C:\Users\tmpac\.gradle\daemon\9.2.0\daemon-29004.out.log
+Starting 21st build in daemon [uptime: 6 hrs 23 mins 43.374 secs, performance: 100%, GC rate: 0.00/s, heap usage: 2% of 512 MiB, non-heap usage: 24% of 384 MiB]
+Using 24 worker leases.
+Operational build model parameters: {requiresToolingModels=false, parallelProjectExecution=false, configureOnDemand=false, configurationCache=false, configurationCacheParallelStore=false, configurationCacheParallelLoad=true, isolatedProjects=false, parallelProjectConfiguration=false, intermediateModelCache=false, parallelToolingApiActions=false, invalidateCoupledProjects=false, modelAsProjectDependency=false, resilientModelBuilding=false}
+Now considering [C:\Users\tmpac\Documents\AutomaticCollector, C:\Users\tmpac\Documents\AutomaticCollector\buildSrc] as hierarchies to watch
+Now considering [C:\Users\tmpac\Documents\AutomaticCollector\buildSrc, C:\Users\tmpac\Documents\AutomaticCollector] as hierarchies to watch
+Watching the file system is configured to be enabled if available
+File system watching is active
+Starting Build
+Settings evaluated using settings file 'C:\Users\tmpac\Documents\AutomaticCollector\settings.gradle'.
+Projects loaded. Root project using build file 'C:\Users\tmpac\Documents\AutomaticCollector\build.gradle'.
+Included projects: [root project 'AutomaticCollector']
+
+> Configure project :buildSrc
+Evaluating project ':buildSrc' using build file 'C:\Users\tmpac\Documents\AutomaticCollector\buildSrc\build.gradle'.
+Resolve mutations for :buildSrc:compileJava (Thread[#1939,Execution worker,5,main]) started.
+:buildSrc:compileJava (Thread[#1957,Execution worker Thread 19,5,main]) started.
+
+> Task :buildSrc:compileJava NO-SOURCE
+Skipping task ':buildSrc:compileJava' as it has no source files and no previous output files.
+Resolve mutations for :buildSrc:compileGroovy (Thread[#1957,Execution worker Thread 19,5,main]) started.
+:buildSrc:compileGroovy (Thread[#1957,Execution worker Thread 19,5,main]) started.
+
+> Task :buildSrc:compileGroovy NO-SOURCE
+Skipping task ':buildSrc:compileGroovy' as it has no source files and no previous output files.
+Resolve mutations for :buildSrc:processResources (Thread[#1957,Execution worker Thread 19,5,main]) started.
+:buildSrc:processResources (Thread[#1957,Execution worker Thread 19,5,main]) started.
+
+> Task :buildSrc:processResources NO-SOURCE
+Skipping task ':buildSrc:processResources' as it has no source files and no previous output files.
+Resolve mutations for :buildSrc:classes (Thread[#1957,Execution worker Thread 19,5,main]) started.
+:buildSrc:classes (Thread[#1945,Execution worker Thread 7,5,main]) started.
+
+> Task :buildSrc:classes UP-TO-DATE
+Skipping task ':buildSrc:classes' as it has no actions.
+Resolve mutations for :buildSrc:jar (Thread[#1945,Execution worker Thread 7,5,main]) started.
+:buildSrc:jar (Thread[#1945,Execution worker Thread 7,5,main]) started.
+
+> Task :buildSrc:jar UP-TO-DATE
+Caching disabled for task ':buildSrc:jar' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':buildSrc:jar' as it is up-to-date.
+
+> Configure project :
+Evaluating root project 'AutomaticCollector' using build file 'C:\Users\tmpac\Documents\AutomaticCollector\build.gradle'.
+Resolved plugin [id: 'java']
+Resolved plugin [id: 'org.jetbrains.gradle.plugin.idea-ext', version: '1.3']
+Resolved plugin [id: 'com.gradleup.shadow', version: '9.3.1']
+Skipping Develocity integration for Shadow plugin.
+Setting org.gradle.jvm.version attribute for shadowRuntimeElements configuration.
+Setting target JVM version to 25 for shadowRuntimeElements configuration.
+Adding shadowRuntimeElements variant to Java component.
+All projects evaluated.
+Task name matched 'runServer'
+Selected primary task 'runServer' from project :
+Tasks to be executed: [task ':compileJava', task ':updatePluginManifest', task ':processResources', task ':classes', task ':shadowJar', task ':runServerJar', task ':runServer']
+Tasks that were excluded: []
+Resolve mutations for :compileJava (Thread[#1944,Execution worker Thread 6,5,main]) started.
+:compileJava (Thread[#1944,Execution worker Thread 6,5,main]) started.
+
+> Task :compileJava UP-TO-DATE
+Caching disabled for task ':compileJava' because:
+  Build cache is disabled
+Skipping task ':compileJava' as it is up-to-date.
+Resolve mutations for :updatePluginManifest (Thread[#1944,Execution worker Thread 6,5,main]) started.
+:updatePluginManifest (Thread[#1944,Execution worker Thread 6,5,main]) started.
+
+> Task :updatePluginManifest
+Caching disabled for task ':updatePluginManifest' because:
+  Build cache is disabled
+Task ':updatePluginManifest' is not up-to-date because:
+  Task has not declared any outputs despite executing actions.
+Resolve mutations for :processResources (Thread[#1944,Execution worker Thread 6,5,main]) started.
+:processResources (Thread[#1944,Execution worker Thread 6,5,main]) started.
+
+> Task :processResources
+Caching disabled for task ':processResources' because:
+  Build cache is disabled
+  Not worth caching
+Task ':processResources' is not up-to-date because:
+  Input property 'rootSpec$1' file C:\Users\tmpac\Documents\AutomaticCollector\src\main\resources\Server\Item\Items\collector_block.json has changed.
+Resolve mutations for :classes (Thread[#1944,Execution worker Thread 6,5,main]) started.
+:classes (Thread[#1944,Execution worker Thread 6,5,main]) started.
+
+> Task :classes
+Skipping task ':classes' as it has no actions.
+Resolve mutations for :shadowJar (Thread[#1944,Execution worker Thread 6,5,main]) started.
+:shadowJar (Thread[#1944,Execution worker Thread 6,5,main]) started.
+
+> Task :shadowJar
+Caching disabled for task ':shadowJar' because:
+  Build cache is disabled
+Task ':shadowJar' is not up-to-date because:
+  Input property 'rootSpec$1' file C:\Users\tmpac\Documents\AutomaticCollector\build\resources\main\Server\Item\Items\collector_block.json has changed.
+Skipping adding Main-Class attribute to the manifest as it is empty.
+Adding Multi-Release attribute to the manifest if any dependencies contain it.
+Skipping package relocators as auto relocation is disabled.
+Relocator count: 0.
+Resolve mutations for :runServerJar (Thread[#1944,Execution worker Thread 6,5,main]) started.
+:runServerJar (Thread[#1944,Execution worker Thread 6,5,main]) started.
+
+> Task :runServerJar
+Caching disabled for task ':runServerJar' because:
+  Build cache is disabled
+Task ':runServerJar' is not up-to-date because:
+  Task has not declared any outputs despite executing actions.
+Starting process 'command 'C:\Program Files\Eclipse Adoptium\jdk-25.0.3.9-hotspot\bin\java.exe''. Working directory: C:\Users\tmpac\Documents\AutomaticCollector\run Command: C:\Program Files\Eclipse Adoptium\jdk-25.0.3.9-hotspot\bin\java.exe -Dfile.encoding=UTF-8 -Duser.country=FR -Duser.language=fr -Duser.variant -cp C:\Users\tmpac\AppData\Roaming\Hytale\install\release\package\game\latest\Server\HytaleServer.jar com.hypixel.hytale.Main --allow-op --disable-sentry --assets=C:\Users\tmpac\AppData\Roaming\Hytale\install\release\package\game\latest\Assets.zip --mods=C:\Users\tmpac\Documents\AutomaticCollector\build\libs
+Successfully started process 'command 'C:\Program Files\Eclipse Adoptium\jdk-25.0.3.9-hotspot\bin\java.exe''
+[2026/06/11 14:31:48   INFO] [Hytale] Logger Initialized
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.jline.nativ.JLineNativeLoader in an unnamed module (file:/C:/Users/tmpac/AppData/Roaming/Hytale/install/release/package/game/latest/Server/HytaleServer.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[2026/06/11 14:31:48   WARN] [org.jline] Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+[m[2026/06/11 14:31:48   INFO]           [HytaleServer] Starting HytaleServer[m
+[m[2026/06/11 14:31:48   INFO]           [HytaleServer] Loading config...[m
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::getLong has been called by com.hypixel.hytale.codec.util.RawJsonReader (file:/C:/Users/tmpac/AppData/Roaming/Hytale/install/release/package/game/latest/Server/HytaleServer.jar)
+WARNING: Please consider reporting this to the maintainers of class com.hypixel.hytale.codec.util.RawJsonReader
+WARNING: sun.misc.Unsafe::getLong will be removed in a future release
+[m[2026/06/11 14:31:48   INFO]           [HytaleServer] Authentication mode: AUTHENTICATED[m
+[m[2026/06/11 14:31:48   INFO]      [ServerAuthManager] No server tokens configured. Use /auth login to authenticate, or provide tokens via CLI/environment.[m
+[m[2026/06/11 14:31:48   INFO]      [ServerAuthManager] Server session ID: e9007b34-58aa-4c22-86a5-0d8a4a8cb2a7[m
+[m[2026/06/11 14:31:48   INFO]           [HytaleServer] Booting up HytaleServer - Version: 0.5.4, Revision: efb4bd8e21007c08193507bf91a7697591ddfc24[m
+[m[2026/06/11 14:31:48   INFO]           [HytaleServer] Setup phase...[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] Loading pending core plugins![m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:ConsoleModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:PermissionsModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:UpdateModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:LiveConfigModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:FlyCameraModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:AssetModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:CommonAssetModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:CosmeticsModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:ServerManager[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:I18nModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:ItemModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:BlockTypeModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:LegacyModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:BlockModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:CollisionModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:BlockSetModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:MigrationModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:BlockHealthModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:PrefabSpawnerModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:TimeModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:AnchorActionModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:InteractionModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:EntityModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:EntityStatsModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:EntityUIModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:DamageModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:SplitVelocity[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:StaminaModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:DebugPlugin[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:ProjectileModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:ServerPlayerListModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:VoiceModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:AccessControlModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:SingleplayerModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Universe[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:TelemetryModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:ConnectedBlocksModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:DiscoveryModule[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] Loading pending classpath plugins![m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:AssetEditor[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:BlockSpawner[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:BlockTick[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:BlockPhysics[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:BuilderTools[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Crafting[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:CommandMacro[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Instances[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:LANDiscovery[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:NPC[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:NPCObjectives[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:ObjectiveReputation[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Objectives[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:ObjectiveShop[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Path[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Reputation[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:NPCReputation[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Shop[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:ShopReputation[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:NPCShop[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:NPCEditor[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Stash[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:TagSet[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Teleport[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Fluid[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Weather[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:WorldGen[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Farming[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Camera[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:WorldLocationCondition[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:NPCCombatActionEvaluator[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Model[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Mantling[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:SafetyRoll[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:SprintForce[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:CrouchSlide[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:FallingBlocks[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Parkour[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Mounts[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:HytaleGenerator[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Teleporter[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Memories[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Deployables[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Portals[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Beds[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Ambience[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Audio[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:CreativeHub[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:RandomTick[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:TriggerVolumes[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - Hytale:Locate[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] Loading pending plugins from directory: mods[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] Loading pending plugins from directory: C:\Users\tmpac\Documents\AutomaticCollector\build\libs[m
+[m[2026/06/11 14:31:48   INFO]          [PluginManager] - com.automaticollector:AutomaticCollector from path AutomaticCollector-0.0.1.jar[m
+[m[2026/06/11 14:31:48   INFO]       [TelemetryStorage] Opened telemetry session file: telemetry\2026-06-11_14-31-48_5755d4b3.jsonl[m
+[m[2026/06/11 14:31:48   INFO]       [TelemetryService] Telemetry service initialized with session ID: 5755d4b3-1ecb-43df-a16b-13f73959a38a[m
+[m[2026/06/11 14:31:49   INFO]          [AssetModule|P] Asset monitor enabled![m
+[m[2026/06/11 14:31:49   INFO]          [AssetModule|P] Loaded pack: Hytale:Hytale from Assets.zip[m
+[m[2026/06/11 14:31:49   INFO]          [AssetModule|P] Loading packs from directory: mods[m
+[m[2026/06/11 14:31:49   INFO]          [AssetModule|P] Loading packs from directory: C:\Users\tmpac\Documents\AutomaticCollector\build\libs[m
+[m[2026/06/11 14:31:49   INFO]          [AssetModule|P] Loaded pack: com.automaticollector:AutomaticCollector from AutomaticCollector-0.0.1.jar[m
+[m[2026/06/11 14:31:49   INFO]        [ConsoleModule|P] Setup console with type: dumb-color[m
+[m[2026/06/11 14:31:49   INFO]      [ServerAuthManager] Server certificate set: CN=localhost[m
+[m[2026/06/11 14:31:49   INFO]          [QUICTransport] Server certificate registered for mutual auth, fingerprint: 7rZyjsbJra5wzWGU71pMDtCNYEdVthGiqCfizCxqyKc[m
+[m[2026/06/11 14:31:49   INFO]          [QUICTransport] Using IPv4 Datagram Channel: NioDatagramChannel(INET)...[m
+[m[2026/06/11 14:31:49   INFO]          [QUICTransport] Using IPv6 Datagram Channel: NioDatagramChannel(INET6)...[m
+[m[2026/06/11 14:31:49   INFO]        [ServerManager|P] Took 469ms 222us 300ns to setup transport![m
+[m[2026/06/11 14:31:49   INFO]           [I18nModule|P] Loaded 9968 bundled default translations from /bundledDefaults/server.lang[m
+[m[2026/06/11 14:31:49   INFO]       [TelemetryService] Telemetry enabled[m
+[m[2026/06/11 14:31:49   INFO]        [TelemetryModule] Server telemetry is enabled[m
+[m[2026/06/11 14:31:49   INFO]          [VoiceModule|P] [Voice] Registered voice stream handler[m
+[m[2026/06/11 14:31:49   INFO]          [VoiceModule|P] [Voice] VoiceModule initialized (maxDistance=32.0, refDistance=4.0, enabled=true, voiceStreamSupported=true)[m
+[m[2026/06/11 14:31:50   INFO]   [AutomaticCollector|P] AutomaticCollector : setup ![m
+[m[2026/06/11 14:31:50   INFO]      [ServerAuthManager] Auth credential store: Encrypted[m
+[m[2026/06/11 14:31:50   INFO]           [HytaleServer] Setup phase completed! Boot time 2sec 246ms 153us[m
+[m[2026/06/11 14:31:50   INFO]                 [Hytale] Loading common assets from: /[m
+[m[2026/06/11 14:31:50   INFO]    [CommonAssetModule|P] Took 38ms 965us 300ns to load 24914 assets from CommonAssetsIndex.hashes file.[m
+[33m[2026/06/11 14:31:50   WARN]    [CommonAssetModule|P] Duplicated Asset Count: 920[m
+[m[2026/06/11 14:31:50   INFO]                 [Hytale] Loading common assets phase completed! Boot time 2sec 285ms 748us 100ns, Took 39ms 414us 600ns[m
+[m[2026/06/11 14:31:50   INFO]                 [Hytale] Loading common assets from: /[m
+[33m[2026/06/11 14:31:50   WARN]    [CommonAssetModule|P] Duplicated Asset Count: 920[m
+[m[2026/06/11 14:31:50   INFO]                 [Hytale] Loading common assets phase completed! Boot time 2sec 286ms 604us 200ns, Took 235us 500ns[m
+[m[2026/06/11 14:31:50   INFO]           [I18nModule|P] Loaded 9512 entries for 'zh-CN' from /Server/Languages[m
+[m[2026/06/11 14:31:50   INFO]           [I18nModule|P] Loaded 9449 entries for 'uk-UA' from /Server/Languages[m
+[m[2026/06/11 14:31:50   INFO]           [I18nModule|P] Loaded 8720 entries for 'ru-RU' from /Server/Languages[m
+[m[2026/06/11 14:31:50   INFO]           [I18nModule|P] Loaded 9513 entries for 'pt-BR' from /Server/Languages[m
+[m[2026/06/11 14:31:50   INFO]           [I18nModule|P] Loaded 9992 entries for 'en-US' from /Server/Languages[m
+[m[2026/06/11 14:31:50   INFO]           [I18nModule|P] Loaded 51 entries from /Server/Languages/fallback.lang[m
+[m[2026/06/11 14:31:50   INFO]           [I18nModule|P] Loaded 0 entries for 'en-US' from /Server/Languages[m
+[m[2026/06/11 14:31:50   INFO]    [AssetRegistryLoader] Loading 100 asset stores...[m
+[m[2026/06/11 14:31:50   INFO]    [AssetRegistryLoader] Pre-adding assets...[m
+[m[2026/06/11 14:31:50   INFO]      [CollisionModule|P] Block extents for CollisionSystem is Max=0.0, Min=0.0[m
+[m[2026/06/11 14:31:50   INFO]           [ItemModule|P] Computed damage data for 0 of 0 weapon items[m
+[m[2026/06/11 14:31:50   INFO]                 [Hytale] Loading assets from: /Server[m
+[m[2026/06/11 14:31:50   INFO]    [AssetRegistryLoader] Loading assets from /Server[m
+[33m[2026/06/11 14:31:50   WARN] [AssetStore|ScriptedBrushAsset] Unused key(s) in 'FluidMaskExample' file /Server/ScriptedBrushes/Examples/FluidMaskExample.json: Description[m
+[33m[2026/06/11 14:31:50   WARN] [AssetStore|ScriptedBrushAsset] Unused key(s) in 'ReplaceWaterExample' file /Server/ScriptedBrushes/Examples/ReplaceWaterExample.json: Description[m
+[33m[2026/06/11 14:31:50   WARN] [AssetStore|ScriptedBrushAsset] Asset key 'templeRandom' for file '/Server/ScriptedBrushes/Archive/templeRandom.json' has incorrect format! Expected: 'TempleRandom'[m
+[33m[2026/06/11 14:31:50   WARN] [AssetStore|ScriptedBrushAsset] Unused key(s) in 'Walls-Floors' file /Server/ScriptedBrushes/Archive/Walls-Floors.json: Operations.0.Offset[m
+[33m[2026/06/11 14:31:50   WARN] [AssetStore|ScriptedBrushAsset] Asset key 'MountainBrush_old' for file '/Server/ScriptedBrushes/Archive/MountainBrush_old.json' has incorrect format! Expected: 'MountainBrush_Old'[m
+[33m[2026/06/11 14:31:50   WARN] [AssetStore|ScriptedBrushAsset] Asset key 'templePillars' for file '/Server/ScriptedBrushes/Archive/templePillars.json' has incorrect format! Expected: 'TemplePillars'[m
+[33m[2026/06/11 14:31:50   WARN] [AssetStore|ScriptedBrushAsset] Asset key 'moltenBall' for file '/Server/ScriptedBrushes/Archive/moltenBall.json' has incorrect format! Expected: 'MoltenBall'[m
+[33m[2026/06/11 14:31:50   WARN] [AssetStore|ScriptedBrushAsset] Asset key 'templeDestruction' for file '/Server/ScriptedBrushes/Archive/templeDestruction.json' has incorrect format! Expected: 'TempleDestruction'[m
+[33m[2026/06/11 14:31:50   WARN] [AssetStore|ScriptedBrushAsset] Asset key 'keepDestruction' for file '/Server/ScriptedBrushes/Archive/keepDestruction.json' has incorrect format! Expected: 'KeepDestruction'[m
+[33m[2026/06/11 14:31:50   WARN] [AssetStore|ScriptedBrushAsset] Asset key 'BoulderBrush_old' for file '/Server/ScriptedBrushes/Archive/BoulderBrush_old.json' has incorrect format! Expected: 'BoulderBrush_Old'[m
+[33m[2026/06/11 14:31:50   WARN] [AssetStore|ScriptedBrushAsset] Asset key 'templeFloor' for file '/Server/ScriptedBrushes/Archive/templeFloor.json' has incorrect format! Expected: 'TempleFloor'[m
+[33m[2026/06/11 14:31:50   WARN] [AssetStore|ScriptedBrushAsset] Asset key 'templeWalls' for file '/Server/ScriptedBrushes/Archive/templeWalls.json' has incorrect format! Expected: 'TempleWalls'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find block name 'Furniture_Temple_Light_Statue'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find block name 'Ingredient_Hay'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find block name 'Wood_Softwood_Planks'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find block name 'Furniture_Feran_Bed'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find block name 'Coop_Chicken'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find hitbox name 'Fence'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find hitbox name 'Fence_Gate'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find hitbox name 'Fence_Gate_Open_In'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find hitbox name 'Fence_Gate_Open_Out'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find hitbox name 'Fence_Thin'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find hitbox name 'Fence_Thick'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find hitbox name 'Fence_Corner'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find hitbox name 'Fence_Corner_Thin'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find hitbox name 'Fence_Corner_Thick'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find block name 'Furniture_Crude_Bed'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find block name 'Soil_Grass'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find block name 'Soil_Dirt'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find block name 'Soil_Dirt_Poisoned'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find block name 'Soil_Mud'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find block name 'Deco_Bone_Pile'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find block name 'Deco_Bone_Skulls'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find block name 'Soil_Gravel_Sand'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find block name 'Soil_Dirt'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find block name 'Soil_Clay'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find block name 'Rock_Stone'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find block name 'Rock_Marble'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find block name 'Rock_Chalk'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find block name 'Ingredient_Hay'[m
+[33m[2026/06/11 14:31:50   WARN]              [BlockSetModule|P] Creating block sets: Failed to find block name 'Bench_Trough'[m
+[33m[2026/06/11 14:31:50   WARN] [AssetStore|CustomConnectedBlockTemplateAsset] Unused key(s) in 'DoorLargeConnectedBlockTemplate' file /Server/Item/CustomConnectedBlockTemplates/DoorLargeConnectedBlockTemplate.json: ConnectsToOtherTemplates[m
+[33m[2026/06/11 14:31:50   WARN] [AssetStore|CustomConnectedBlockTemplateAsset] Unused key(s) in 'RailsConnectedBlockTemplate' file /Server/Item/CustomConnectedBlockTemplates/RailsConnectedBlockTemplate.json: MaterialName[m
+[33m[2026/06/11 14:31:50   WARN] [AssetStore|WorldStructureAsset] Unused key(s) in 'Interpolation' file /Server/HytaleGenerator/WorldStructures/Dev/Interpolation.json: BiomeTransitions[m
+[33m[2026/06/11 14:31:50   WARN]                [HytaleGenerator] Duplicate export name for asset: Spawns[m
+[33m[2026/06/11 14:31:50   WARN]                [HytaleGenerator] Duplicate export name for asset: Spawns[m
+[m[2026/06/11 14:31:50   INFO]              [CollisionModule|P] Block extents for CollisionSystem is Max=3.0, Min=0.0[m
+[m[2026/06/11 14:31:50   INFO]              [HytaleGenerator|P] Loaded Settings asset.[m
+[33m[2026/06/11 14:31:50   WARN]            [AssetStore|ModelVFX] Asset key 'test' for file '/Server/Entity/ModelVFX/test.json' has incorrect format! Expected: 'Test'[m
+[33m[2026/06/11 14:31:50   WARN]    [AssetStore|AssignmentsAsset] Unused key(s) in 'Plains1_Deeproot_Grasses' file /Server/HytaleGenerator/Assignments/Plains1/Plains1_Deeproot_Grasses.json: FieldFunction.CacheSize[m
+[33m[2026/06/11 14:31:50   WARN]    [AssetStore|AssignmentsAsset] Unused key(s) in 'Runtime_Defect_1' file /Server/HytaleGenerator/Assignments/Dev/Runtime_Defect_1.json: Prop.BoxBlockType[m
+[33m[2026/06/11 14:31:50   WARN]                [HytaleGenerator] Duplicate export name for asset: Plains1_OakPattern_Floor_Grass[m
+[m[2026/06/11 14:31:50   INFO]                [HytaleGenerator] Exported Scanner asset with name 'Desert1_Oasis_Grasses_Scanner' with asset id 'null[m
+[33m[2026/06/11 14:31:50   WARN]    [AssetStore|AssignmentsAsset] Unused key(s) in 'Plains1_Mountains_Grasses' file /Server/HytaleGenerator/Assignments/Plains1/Plains1_Mountains_Grasses.json: FieldFunction.CacheSize[m
+[m[2026/06/11 14:31:50   INFO]                [HytaleGenerator] Exported Scanner asset with name 'Desert1_Boulders_Scanner' with asset id 'null[m
+[33m[2026/06/11 14:31:50   WARN]    [AssetStore|AssignmentsAsset] Unused key(s) in 'Runtime_Defect_0' file /Server/HytaleGenerator/Assignments/Dev/Runtime_Defect_0.json: Prop.BoxBlockType[m
+[33m[2026/06/11 14:31:50   WARN]    [AssetStore|AssignmentsAsset] Unused key(s) in 'Desert1_Oasis_Grasses' file /Server/HytaleGenerator/Assignments/Desert1/Desert1_Oasis_Grasses.json: $Comments[m
+[33m[2026/06/11 14:31:50   WARN]    [AssetStore|AssignmentsAsset] Unused key(s) in 'Desert1_Oasis_Boulders' file /Server/HytaleGenerator/Assignments/Desert1/Desert1_Oasis_Boulders.json: $Comments[m
+[33m[2026/06/11 14:31:50   WARN]                [HytaleGenerator] Duplicate export name for asset: Volcanic1_Swamp_Bushes_Jungles_Pattern[m
+[m[2026/06/11 14:31:50   INFO]                [HytaleGenerator] Exported Scanner asset with name 'Plains1_Gorges_Boulder_Scanner' with asset id 'null[m
+[33m[2026/06/11 14:31:50   WARN]                [HytaleGenerator] Duplicate export name for asset: Plains1_OakPattern_Floor_Grass[m
+[m[2026/06/11 14:31:50   INFO]                [HytaleGenerator] Exported Scanner asset with name 'Desert1_Boab_Scanner' with asset id 'null[m
+[33m[2026/06/11 14:31:50   WARN]    [AssetStore|AssignmentsAsset] Unused key(s) in 'Plains1_Oak_Bushes' file /Server/HytaleGenerator/Assignments/Plains1/Plains1_Oak_Bushes.json: FieldFunction.CacheSize[m
+[33m[2026/06/11 14:31:50   WARN]                [HytaleGenerator] Duplicate export name for asset: Plains1_OakPattern_Floor_Grass[m
+[33m[2026/06/11 14:31:50   WARN]    [AssetStore|AssignmentsAsset] Unused key(s) in 'Desert1_Oasis_Flowers' file /Server/HytaleGenerator/Assignments/Desert1/Desert1_Oasis_Flowers.json: $Comments[m
+[33m[2026/06/11 14:31:50   WARN]                [HytaleGenerator] Duplicate export name for asset: Desert1_Boulders_Scanner[m
+[m[2026/06/11 14:31:50   INFO]                [HytaleGenerator] Exported Scanner asset with name 'Desert1_Boulders_Scanner' with asset id 'null[m
+[m[2026/06/11 14:31:50   INFO]                [HytaleGenerator] Exported Scanner asset with name 'Plains1_Gorges_Tree_Scanner' with asset id 'null[m
+[33m[2026/06/11 14:31:50   WARN]                [HytaleGenerator] Duplicate export name for asset: Plains1_Sticks[m
+[m[2026/06/11 14:31:50   INFO]                [HytaleGenerator] Exported Scanner asset with name 'Desert1_Oasis_Plants_2_Scanner' with asset id 'null[m
+[m[2026/06/11 14:31:50   INFO]                [HytaleGenerator] Exported Scanner asset with name 'Desert1_Palm_Scanner' with asset id 'null[m
+[m[2026/06/11 14:31:50   INFO]                [HytaleGenerator] Exported Scanner asset with name 'Desert1_Dry_Scanner' with asset id 'null[m
+[33m[2026/06/11 14:31:50   WARN]    [AssetStore|AssignmentsAsset] Unused key(s) in 'Desert1_Oasis_Flowers_2' file /Server/HytaleGenerator/Assignments/Desert1/Desert1_Oasis_Flowers_2.json: $Comments[m
+[33m[2026/06/11 14:31:50   WARN]    [AssetStore|AssignmentsAsset] Unused key(s) in 'Desert1_Oasis_Trees_Dry' file /Server/HytaleGenerator/Assignments/Desert1/Desert1_Oasis_Trees_Dry.json: $Comments[m
+[33m[2026/06/11 14:31:51   WARN]               [MacroCommandBase] Could not parse default argument value for argument: 'world' on Macro Command: 'settimeandgohome'.[m
+No such world 'Default'.[m
+No such world 'Default'.[m
+[33m[2026/06/11 14:31:51   WARN]      [AssetStore|ParticleSystem] Unused key(s) in 'Potion_Health_Implosion' file /Server/Particles/Status_Effect/Potion_Health/Potion_Health_Implosion.particlesystem: Spawners.0.Scale[m
+[33m[2026/06/11 14:31:51   WARN]      [AssetStore|ParticleSystem] Unused key(s) in 'Potion_Stamina_Burst' file /Server/Particles/Status_Effect/Potion_Stamina/Potion_Stamina_Burst.particlesystem: Spawners.0.Scale[m
+[33m[2026/06/11 14:31:51   WARN]      [AssetStore|ParticleSystem] Unused key(s) in 'Potion_Morph_Burst' file /Server/Particles/Status_Effect/Potion_Morph/Potion_Morph_Burst.particlesystem: Spawners.0.Scale[m
+[33m[2026/06/11 14:31:51   WARN]        [AssetStore|EntityEffect] Unused key(s) in 'Food_EffectCondition_Buff_Medium' file /Server/Entity/Effects/Food/Buff/_Deprecated/Food_EffectCondition_Buff_Medium.json: Type, EntityEffectIds, Match, Next, Failed[m
+[33m[2026/06/11 14:31:51   WARN]        [AssetStore|EntityEffect] Unused key(s) in 'Food_EffectCondition_Buff_Small' file /Server/Entity/Effects/Food/Buff/_Deprecated/Food_EffectCondition_Buff_Small.json: Type, EntityEffectIds, Match, Next, Failed[m
+[33m[2026/06/11 14:31:51   WARN]  [AssetStore|TriggerEffectAsset] Asset key 'sample_bounce_pad' for file '/Server/TriggerVolumes/Effects/sample_bounce_pad.json' has incorrect format! Expected: 'Sample_Bounce_Pad'[m
+[33m[2026/06/11 14:31:51   WARN]  [AssetStore|TriggerEffectAsset] Unused key(s) in 'sample_bounce_pad' file /Server/TriggerVolumes/Effects/sample_bounce_pad.json: Effects.0.Type, Effects.1.Type, Effects.2.Type[m
+[33m[2026/06/11 14:31:51   WARN]         [AssetStore|Interaction] Unused key(s) in 'Ice_Bolt_Miss' file /Server/Item/Interactions/Weapons/Staff/Ice/Ice_Bolt_Miss.json: Effects.WorldParticles[m
+[33m[2026/06/11 14:31:51   WARN]         [AssetStore|Interaction] Unused key(s) in 'Explode_Generic' file /Server/Item/Interactions/Explosions/Explode_Generic.json: Config.Knockback.VelocityConfig.Direction[m
+[33m[2026/06/11 14:31:51   WARN]         [AssetStore|Interaction] Unused key(s) in 'Weapon_Battleaxe_Primary_Downstrike_Force' file /Server/Item/Interactions/Weapons/Battleaxe/Primary/Downstrike/Weapon_Battleaxe_Primary_Downstrike_Force.json: MouseSensitivityAdjustmentTarget, MouseSensitivityAdjustmentDuration[m
+[33m[2026/06/11 14:31:51   WARN]         [AssetStore|Interaction] Unused key(s) in 'Weapon_Daggers_Primary_Pounce_Stab_Force' file /Server/Item/Interactions/Weapons/Daggers/Primary/Pounce/Stab/Weapon_Daggers_Primary_Pounce_Stab_Force.json: VelocityType[m
+[33m[2026/06/11 14:31:51   WARN]         [AssetStore|Interaction] Unused key(s) in 'Ice_Ball_Miss' file /Server/Item/Interactions/Weapons/Staff/Ice/Ice_Ball_Miss.json: Effects.WorldParticles[m
+[33m[2026/06/11 14:31:51   WARN]         [AssetStore|Interaction] Unused key(s) in 'Test_Charge_Damage' file /Server/Item/Interactions/Tests/Test_Charge_Damage.json: DamageEffects.Knockback.RotateY, DamageEffects.Knockback.OffsetX, DamageEffects.Knockback.OffsetZ[m
+[33m[2026/06/11 14:31:51   WARN]         [AssetStore|Interaction] Unused key(s) in '*Weapon_Sword_Signature_Vortexstrike_Spin_Selector_Next': Next[m
+[33m[2026/06/11 14:31:51   WARN]         [AssetStore|Interaction] Unused key(s) in '*Weapon_Daggers_Primary_Pounce_Stab_Selector_Next': Next[m
+[33m[2026/06/11 14:31:51   WARN]         [AssetStore|Interaction] Unused key(s) in '**Projectile_Config_Ice_Ball_Interactions_ProjectileMiss_Interactions_0': Effects.WorldParticles[m
+[33m[2026/06/11 14:31:51   WARN]         [AssetStore|Interaction] Unused key(s) in '**Projectile_Config_Scarak_Seeker_Spitball_Interactions_ProjectileMiss_Interactions_0': Effects.WorldParticles[m
+[33m[2026/06/11 14:31:51   WARN]         [AssetStore|Interaction] Unused key(s) in '**Projectile_Config_Scarak_Seeker_Spitball_Interactions_ProjectileHit_Interactions_0': Entity[m
+[33m[2026/06/11 14:31:51   WARN]         [AssetStore|Interaction] Unused key(s) in '**Projectile_Config_Ice_Bolt_Interactions_ProjectileMiss_Interactions_0': Effects.WorldParticles[m
+[33m[2026/06/11 14:31:52   WARN]     [AssetStore|PrefabListAsset] Asset key 'Trees_Ash_twisted_Giant' for file '/Server/PrefabList/Trees_Ash_twisted_Giant.json' has incorrect format! Expected: 'Trees_Ash_Twisted_Giant'[m
+[33m[2026/06/11 14:31:52   WARN]     [AssetStore|PrefabListAsset] Asset key 'Trees_Ash_swamp_dead' for file '/Server/PrefabList/Trees_Ash_swamp_dead.json' has incorrect format! Expected: 'Trees_Ash_Swamp_Dead'[m
+[33m[2026/06/11 14:31:52   WARN]     [AssetStore|PrefabListAsset] Asset key 'Trees_Ash_twisted' for file '/Server/PrefabList/Trees_Ash_twisted.json' has incorrect format! Expected: 'Trees_Ash_Twisted'[m
+[33m[2026/06/11 14:31:52   WARN]     [AssetStore|PrefabListAsset] Asset key 'Trees_Ash_swamp' for file '/Server/PrefabList/Trees_Ash_swamp.json' has incorrect format! Expected: 'Trees_Ash_Swamp'[m
+[33m[2026/06/11 14:31:52   WARN]     [AssetStore|PrefabListAsset] Asset key 'Trees_Fir_red' for file '/Server/PrefabList/Trees_Fir_red.json' has incorrect format! Expected: 'Trees_Fir_Red'[m
+[33m[2026/06/11 14:31:52   WARN]     [AssetStore|PrefabListAsset] Asset key 'Trees_Burnt_dead' for file '/Server/PrefabList/Trees_Burnt_dead.json' has incorrect format! Expected: 'Trees_Burnt_Dead'[m
+[33m[2026/06/11 14:31:52   WARN]     [AssetStore|PrefabListAsset] Asset key 'Trees_Ash_twisted_Large' for file '/Server/PrefabList/Trees_Ash_twisted_Large.json' has incorrect format! Expected: 'Trees_Ash_Twisted_Large'[m
+[33m[2026/06/11 14:31:52   WARN]               [AssetStore|Fluid] Unused key(s) in 'Tar_Source' file /Server/Item/Block/Fluids/Tar_Source.json: PhysicalMaterialId[m
+[33m[2026/06/11 14:31:52   WARN]               [AssetStore|Fluid] Unused key(s) in 'Poison_Source' file /Server/Item/Block/Fluids/Poison_Source.json: PhysicalMaterialId[m
+[33m[2026/06/11 14:31:52   WARN]               [AssetStore|Fluid] Unused key(s) in 'Slime_Red_Source' file /Server/Item/Block/Fluids/Slime_Red_Source.json: PhysicalMaterialId[m
+[33m[2026/06/11 14:31:52   WARN]               [AssetStore|Fluid] Unused key(s) in 'Slime_Source' file /Server/Item/Block/Fluids/Slime_Source.json: PhysicalMaterialId[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Environment] Asset key 'Env_Temple_of_Gaia' for file '/Server/Environments/Unique/Env_Temple_of_Gaia.json' has incorrect format! Expected: 'Env_Temple_Of_Gaia'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find block name 'Furniture_Temple_Light_Statue'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find block name 'Ingredient_Hay'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find block name 'Wood_Softwood_Planks'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find block name 'Furniture_Feran_Bed'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find block name 'Coop_Chicken'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find hitbox name 'Fence'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find hitbox name 'Fence_Gate'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find hitbox name 'Fence_Gate_Open_In'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find hitbox name 'Fence_Gate_Open_Out'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find hitbox name 'Fence_Thin'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find hitbox name 'Fence_Thick'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find hitbox name 'Fence_Corner'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find hitbox name 'Fence_Corner_Thin'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find hitbox name 'Fence_Corner_Thick'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find block name 'Furniture_Crude_Bed'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find block name 'Soil_Grass'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find block name 'Soil_Dirt'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find block name 'Soil_Dirt_Poisoned'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find block name 'Soil_Mud'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find block name 'Deco_Bone_Pile'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find block name 'Deco_Bone_Skulls'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find block name 'Soil_Gravel_Sand'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find block name 'Soil_Dirt'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find block name 'Soil_Clay'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find block name 'Rock_Stone'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find block name 'Rock_Marble'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find block name 'Rock_Chalk'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find block name 'Ingredient_Hay'[m
+[33m[2026/06/11 14:31:52   WARN]               [BlockSetModule|P] Creating block sets: Failed to find block name 'Bench_Trough'[m
+[33m[2026/06/11 14:31:52   WARN]                [HytaleGenerator] Duplicate export name for asset: pattern1[m
+[33m[2026/06/11 14:31:52   WARN]          [AssetStore|BiomeAsset] Unused key(s) in 'Example_Fluid' file /Server/HytaleGenerator/Biomes/Examples/Example_Fluid.json: Terrain.Density.Inputs.0.CacheSize, MaterialProvider.Empty.Queue.0.BaseHeight[m
+[33m[2026/06/11 14:31:52   WARN]          [AssetStore|BiomeAsset] Unused key(s) in 'Something' file /Server/HytaleGenerator/Biomes/Experimental/Something.json: Terrain.Density.Inputs.0.Inputs.0.Inputs.0.Inputs.0.CacheSize, Terrain.Density.Inputs.0.Inputs.0.Inputs.0.Inputs.1.Inputs.0.CacheSize, Terrain.Density.Inputs.0.Inputs.0.Inputs.1.Inputs.0.CacheSize, Terrain.Density.Inputs.0.Inputs.0.Inputs.1.Inputs.1.Inputs.0.Inputs.0.Inputs.0.Inputs.0.Sampled, Terrain.Density.Inputs.0.Inputs.0.Inputs.1.Inputs.3.Inputs.0.Inputs.0.CacheSize, Terrain.Density.Inputs.0.Inputs.1.Inputs.0.CacheSize, Terrain.Density.Inputs.0.Inputs.1.Inputs.1.Inputs.0.Inputs.0.CacheSize[m
+[33m[2026/06/11 14:31:52   WARN]          [AssetStore|BiomeAsset] Unused key(s) in 'Fake3dNoise' file /Server/HytaleGenerator/Biomes/Examples/Fake3dNoise.json: Terrain.Density.Inputs.1.CacheSize, Terrain.Density.Inputs.2.Inputs.1.Inputs.0.Inputs.0.CacheSize, Terrain.Density.Inputs.2.Inputs.1.Inputs.0.Inputs.1.CacheSize, Terrain.Density.Inputs.2.Inputs.1.Inputs.0.Inputs.2.CacheSize, Terrain.Density.Inputs.2.Inputs.1.Inputs.0.Inputs.3.CacheSize, Terrain.Density.Inputs.2.Inputs.1.Inputs.0.Inputs.4.CacheSize, Terrain.Density.Inputs.2.Inputs.1.Inputs.0.Inputs.5.CacheSize[m
+[33m[2026/06/11 14:31:52   WARN]          [AssetStore|BiomeAsset] Unused key(s) in 'CursebreakerKeyartBiome' file /Server/HytaleGenerator/Biomes/Experimental/CursebreakerKeyartBiome.json: Terrain.Density.Inputs.0.Inputs.0.Inputs.0.Inputs.0.Inputs.0.Inputs.0.CacheSize, Terrain.Density.Inputs.0.Inputs.0.Inputs.0.Inputs.1.Inputs.0.Inputs.0.CacheSize, Terrain.Density.Inputs.0.Inputs.0.Inputs.1.Inputs.0.Inputs.0.Inputs.0.Inputs.0.CacheSize, Terrain.Density.Inputs.0.Inputs.1.Inputs.0.Inputs.0.Inputs.0.CacheSize[m
+[33m[2026/06/11 14:31:52   WARN]          [AssetStore|BiomeAsset] Unused key(s) in 'Example_Prop' file /Server/HytaleGenerator/Biomes/Examples/Example_Prop.json: Terrain.Density.Inputs.0.CacheSize[m
+[33m[2026/06/11 14:31:52   WARN]          [AssetStore|BiomeAsset] Unused key(s) in 'Dunes' file /Server/HytaleGenerator/Biomes/Experimental/Dunes.json: Terrain.Density.Inputs.0.Inputs.0.Inputs.0.Inputs.0.Inputs.0.Inputs.1.Inputs.0.Inputs.0.Inputs.0.CacheSize, Terrain.Density.Inputs.0.Inputs.0.Inputs.0.Inputs.0.Inputs.0.Inputs.1.Inputs.0.Inputs.1.Inputs.0.CacheSize, Terrain.Density.Inputs.0.Inputs.0.Inputs.0.Inputs.1.Inputs.0.Inputs.0.Inputs.0.CacheSize, Terrain.Density.Inputs.0.Inputs.0.Inputs.0.Inputs.1.Inputs.0.Inputs.1.Inputs.0.CacheSize, Terrain.Density.Inputs.0.Inputs.0.Inputs.1.Inputs.0.Inputs.0.Inputs.1.Inputs.0.Inputs.0.Inputs.0.CacheSize, Terrain.Density.Inputs.0.Inputs.0.Inputs.1.Inputs.0.Inputs.0.Inputs.1.Inputs.0.Inputs.1.Inputs.0.CacheSize, Terrain.Density.Inputs.0.Inputs.0.Inputs.1.Inputs.1.Inputs.0.Inputs.0.CacheSize, Terrain.Density.Inputs.0.Inputs.0.Inputs.1.Inputs.1.Inputs.1.Inputs.0.CacheSize, Terrain.Density.Inputs.0.Inputs.1.Inputs.0.Inputs.0.Inputs.0.Inputs.0.CacheSize, Terrain.Density.Inputs.0.Inputs.1.Inputs.1.Inputs.0.CacheSize, MaterialProvider.Solid.Queue.0.FieldFunction.CacheSize[m
+[33m[2026/06/11 14:31:52   WARN]          [AssetStore|BiomeAsset] Unused key(s) in 'SingleInstance_Test' file /Server/HytaleGenerator/Biomes/Examples/SingleInstance_Test.json: Terrain.Density.Inputs.0.Inputs.1.SingleInstance[m
+[33m[2026/06/11 14:31:52   WARN]                [HytaleGenerator] Duplicate export name for asset: werstjrtydkm,[m
+[33m[2026/06/11 14:31:52   WARN]          [AssetStore|BiomeAsset] Unused key(s) in 'Example_Multi_Mixer_Horizontal' file /Server/HytaleGenerator/Biomes/Examples/Example_Multi_Mixer_Horizontal.json: Terrain.Density.Inputs.0.Inputs.0.Inputs.0.Inputs.0.CacheSize, Terrain.Density.Inputs.0.Inputs.0.Inputs.0.Inputs.1.CacheSize, Terrain.Density.Inputs.0.Inputs.0.Inputs.0.Inputs.2.CacheSize, Terrain.Density.Inputs.0.Inputs.0.Inputs.0.Inputs.3.CacheSize[m
+[33m[2026/06/11 14:31:52   WARN]                [HytaleGenerator] Duplicate export name for asset: werstjrtydkm,[m
+[31m[2026/06/11 14:31:52 SEVERE]                           [SERR] Reallocate: 131072 to 1179648[m
+[33m[2026/06/11 14:31:52   WARN]          [AssetStore|BiomeAsset] Unused key(s) in 'Plains1_Deeproot' file /Server/HytaleGenerator/Biomes/Plains1/Plains1_Deeproot.json: Props.5.Positions.OffsetX, Props.5.Positions.OffsetY, Props.5.Positions.OffsetZ[m
+[m[2026/06/11 14:31:52   INFO]                [HytaleGenerator] Exported Scanner asset with name 'BasicForestTreeScanner' with asset id 'null[m
+[33m[2026/06/11 14:31:52   WARN]                [HytaleGenerator] Duplicate export name for asset: River-Boulders-Mask[m
+[33m[2026/06/11 14:31:52   WARN]                [HytaleGenerator] Duplicate export name for asset: BasicForestTreeScanner[m
+[m[2026/06/11 14:31:52   INFO]                [HytaleGenerator] Exported Scanner asset with name 'BasicForestTreeScanner' with asset id 'null[m
+[33m[2026/06/11 14:31:52   WARN]                [HytaleGenerator] Duplicate export name for asset: Taiga1_Rewood_Trees_Mask[m
+[33m[2026/06/11 14:31:52   WARN]                [HytaleGenerator] Duplicate export name for asset: Plains1-Gorges-BaseTerrain[m
+[33m[2026/06/11 14:31:52   WARN]          [AssetStore|BiomeAsset] Unused key(s) in 'Example_Multi_Mixer_Curve' file /Server/HytaleGenerator/Biomes/Examples/Example_Multi_Mixer_Curve.json: Terrain.Density.Inputs.0.Inputs.0.Inputs.0.Inputs.0.CacheSize, Terrain.Density.Inputs.0.Inputs.1.Inputs.0.Inputs.0.Inputs.0.Inputs.0.CacheSize, Terrain.Density.Inputs.0.Inputs.1.Inputs.0.Inputs.0.Inputs.0.Inputs.1.CacheSize, Terrain.Density.Inputs.0.Inputs.1.Inputs.0.Inputs.0.Inputs.0.Inputs.2.CacheSize, Terrain.Density.Inputs.0.Inputs.1.Inputs.1.CacheSize, Terrain.Density.Inputs.1.Inputs.0.CacheSize[m
+[33m[2026/06/11 14:31:52   WARN]                [HytaleGenerator] Duplicate export name for asset: River-Boulders-Mask[m
+[33m[2026/06/11 14:31:52   WARN]                [HytaleGenerator] Duplicate export name for asset: River-Boulders-Mask[m
+[33m[2026/06/11 14:31:52   WARN]                [HytaleGenerator] Duplicate export name for asset: River-Boulders-Mask[m
+[33m[2026/06/11 14:31:52   WARN]          [AssetStore|BiomeAsset] Unused key(s) in 'Example_Mixer' file /Server/HytaleGenerator/Biomes/Examples/Example_Mixer.json: Terrain.Density.Inputs.0.CacheSize, Terrain.Density.Inputs.1.Inputs.2.Inputs.0.CacheSize[m
+[33m[2026/06/11 14:31:52   WARN]                [HytaleGenerator] Duplicate export name for asset: River-Boulders-Mask[m
+[33m[2026/06/11 14:31:52   WARN]                [HytaleGenerator] Duplicate export name for asset: River-Boulders-Mask[m
+[33m[2026/06/11 14:31:52   WARN]          [AssetStore|BiomeAsset] Unused key(s) in 'Arches' file /Server/HytaleGenerator/Biomes/Experimental/Arches.json: Terrain.Density.Inputs.0.Inputs.0.Inputs.0.Inputs.0.Inputs.0.CacheSize, Terrain.Density.Inputs.0.Inputs.1.Inputs.0.Inputs.0.Inputs.0.CacheSize, Terrain.Density.Inputs.0.Inputs.1.Inputs.0.Inputs.0.Inputs.0.Inputs.0.ReturnType.Density.CacheSize, Terrain.Density.Inputs.0.Inputs.1.Inputs.0.Inputs.1.Inputs.0.CacheSize, Terrain.Density.Inputs.0.Inputs.1.Inputs.0.Inputs.1.Inputs.0.Inputs.0.ReturnType.Density.Inputs.0.Inputs.0.Inputs.0.CacheSize, Terrain.Density.Inputs.0.Inputs.1.Inputs.0.Inputs.2.Inputs.0.CacheSize[m
+[33m[2026/06/11 14:31:52   WARN]                [HytaleGenerator] Duplicate export name for asset: River-Boulders-Mask[m
+[31m[2026/06/11 14:31:52 SEVERE]                           [SERR] Reallocate: 131072 to 1179648[m
+[31m[2026/06/11 14:31:52 SEVERE]                           [SERR] Reallocate: 131072 to 1179648[m
+[33m[2026/06/11 14:31:52   WARN]          [AssetStore|BiomeAsset] Unused key(s) in 'Volcanic1_Jungle' file /Server/HytaleGenerator/Biomes/Volcanic1/Volcanic1_Jungle.json: Props.1.Positions.OffsetX, Props.1.Positions.OffsetY, Props.1.Positions.OffsetZ, Props.2.Positions.OffsetX, Props.2.Positions.OffsetY, Props.2.Positions.OffsetZ, Props.3.Positions.OffsetX, Props.3.Positions.OffsetY, Props.3.Positions.OffsetZ[m
+[33m[2026/06/11 14:31:52   WARN]                [HytaleGenerator] Duplicate export name for asset: Desert1_Rivers_Cliffs[m
+[31m[2026/06/11 14:31:52 SEVERE]                           [SERR] Reallocate: 131072 to 1179648[m
+[33m[2026/06/11 14:31:52   WARN]                [HytaleGenerator] Duplicate export name for asset: River-Boulders-Mask[m
+[31m[2026/06/11 14:31:52 SEVERE]                           [SERR] Reallocate: 131072 to 1179648[m
+[31m[2026/06/11 14:31:52 SEVERE]                           [SERR] Reallocate: 131072 to 1179648[m
+[33m[2026/06/11 14:31:52   WARN]          [AssetStore|BiomeAsset] Unused key(s) in 'Generative_Buildings' file /Server/HytaleGenerator/Biomes/Generative/Generative_Buildings.json: Terrain.Density.Inputs.1.Inputs.0.Inputs.0.Inputs.0.Inputs.0.Inputs.0.Inputs.0.Inputs.0.Inputs.0.Positions.Positions.Positions.OffsetX, Terrain.Density.Inputs.1.Inputs.0.Inputs.0.Inputs.0.Inputs.0.Inputs.0.Inputs.0.Inputs.0.Inputs.0.Positions.Positions.Positions.OffsetY, Terrain.Density.Inputs.1.Inputs.0.Inputs.0.Inputs.0.Inputs.0.Inputs.0.Inputs.0.Inputs.0.Inputs.0.Positions.Positions.Positions.OffsetZ[m
+[m[2026/06/11 14:31:52   INFO]                [HytaleGenerator] Exported Scanner asset with name 'Desert1_Rocky_Trees_Dry_Scanner' with asset id 'null[m
+[33m[2026/06/11 14:31:52   WARN]                [HytaleGenerator] Duplicate export name for asset: Peak[m
+[m[2026/06/11 14:31:52   INFO]                [HytaleGenerator] Exported Scanner asset with name 'Desert1_Rocky_Trees_Palm_Scanner' with asset id 'null[m
+[33m[2026/06/11 14:31:52   WARN]          [AssetStore|BiomeAsset] Unused key(s) in 'Desert1_Oasis' file /Server/HytaleGenerator/Biomes/Desert1/Desert1_Oasis.json: Props.2.Positions.Positions.OffsetX, Props.2.Positions.Positions.OffsetY, Props.2.Positions.Positions.OffsetZ, Props.3.Positions.Positions.OffsetX, Props.3.Positions.Positions.OffsetY, Props.3.Positions.Positions.OffsetZ, Props.4.Positions.Positions.OffsetX, Props.4.Positions.Positions.OffsetY, Props.4.Positions.Positions.OffsetZ, Props.5.Positions.Positions.OffsetX, Props.5.Positions.Positions.OffsetY, Props.5.Positions.Positions.OffsetZ, Props.6.Positions.Positions.OffsetX, Props.6.Positions.Positions.OffsetY, Props.6.Positions.Positions.OffsetZ[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Bench_Weapon' file /Server/Item/Items/Bench/Bench_Weapon.json: PhysicalMaterialId[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Apple_Trunk_Half' file /Server/Item/Items/Wood/Apple/Wood_Apple_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Oak_Trunk_Half' file /Server/Item/Items/Wood/Oak/Wood_Oak_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'EditorTool_LaserPointer' file /Server/Item/Items/EditorTool/EditorTool_LaserPointer.json: BuilderTool.BrushData[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Oak_Trunk_Stairs' file /Server/Item/Items/Wood/Oak/Wood_Oak_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Soil_Needles' file /Server/Item/Items/Soil/Soil_Needles.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Apple_Trunk_Stairs' file /Server/Item/Items/Wood/Apple/Wood_Apple_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Maple_Trunk_Stairs' file /Server/Item/Items/Wood/Maple/Wood_Maple_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Aspen_Trunk_Stairs' file /Server/Item/Items/Wood/Aspen/Wood_Aspen_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Gumboab_Trunk_Stairs' file /Server/Item/Items/Wood/Gumboab/Wood_Gumboab_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Birch_Trunk_Stairs' file /Server/Item/Items/Wood/Birch/Wood_Birch_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Fire_Trunk_Stairs' file /Server/Item/Items/Wood/Fire/Wood_Fire_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Ice_Trunk_Stairs' file /Server/Item/Items/Wood/Ice/Wood_Ice_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Stormbark_Trunk_Stairs' file /Server/Item/Items/Wood/Stormbark/Wood_Stormbark_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Burnt_Trunk_Stairs' file /Server/Item/Items/Wood/Burnt/Wood_Burnt_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Palo_Trunk_Stairs' file /Server/Item/Items/Wood/Palo/Wood_Palo_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Poisoned_Trunk_Stairs' file /Server/Item/Items/Wood/Poisoned/Wood_Poisoned_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Ash_Trunk_Stairs' file /Server/Item/Items/Wood/Ash/Wood_Ash_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Wisteria_Wild_Trunk_Stairs' file /Server/Item/Items/Wood/Wisteria/Wood_Wisteria_Wild_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Camphor_Trunk_Stairs' file /Server/Item/Items/Wood/Camphor/Wood_Camphor_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Crystal_Trunk_Stairs' file /Server/Item/Items/Wood/Crystal/Wood_Crystal_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Bamboo_Trunk_Stairs_Deco' file /Server/Item/Items/Wood/Bamboo/Wood_Bamboo_Trunk_Stairs_Deco.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Fig_Blue_Trunk_Stairs' file /Server/Item/Items/Wood/Fig_Blue/Wood_Fig_Blue_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Dry_Trunk_Stairs' file /Server/Item/Items/Wood/Dry/Wood_Dry_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Spiral_Trunk_Stairs' file /Server/Item/Items/Wood/Spiral/Wood_Spiral_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Cedar_Trunk_Stairs' file /Server/Item/Items/Wood/Cedar/Wood_Cedar_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Redwood_Trunk_Stairs' file /Server/Item/Items/Wood/Redwood/Wood_Redwood_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Amber_Trunk_Stairs' file /Server/Item/Items/Wood/Amber/Wood_Amber_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Petrified_Trunk_Stairs' file /Server/Item/Items/Wood/Petrified/Wood_Petrified_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Fir_Trunk_Stairs' file /Server/Item/Items/Wood/Fir/Wood_Fir_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Bottletree_Trunk_Stairs' file /Server/Item/Items/Wood/Bottletree/Wood_Bottletree_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Beech_Trunk_Stairs' file /Server/Item/Items/Wood/Beech/Wood_Beech_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Windwillow_Trunk_Stairs' file /Server/Item/Items/Wood/Windwillow/Wood_Windwillow_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Bamboo_Trunk_Stairs' file /Server/Item/Items/Wood/Bamboo/Wood_Bamboo_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Azure_Trunk_Stairs' file /Server/Item/Items/Wood/Azure/Wood_Azure_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Banyan_Trunk_Stairs' file /Server/Item/Items/Wood/Banyan/Wood_Banyan_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Palm_Trunk_Stairs' file /Server/Item/Items/Wood/Palm/Wood_Palm_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Sallow_Trunk_Stairs' file /Server/Item/Items/Wood/Sallow/Wood_Sallow_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Jungle_Trunk_Stairs' file /Server/Item/Items/Wood/Jungle/Wood_Jungle_Trunk_Stairs.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Bottletree_Trunk_Half' file /Server/Item/Items/Wood/Bottletree/Wood_Bottletree_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Fir_Trunk_Half' file /Server/Item/Items/Wood/Fir/Wood_Fir_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Birch_Trunk_Half' file /Server/Item/Items/Wood/Birch/Wood_Birch_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Ash_Trunk_Half' file /Server/Item/Items/Wood/Ash/Wood_Ash_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Fire_Trunk_Half' file /Server/Item/Items/Wood/Fire/Wood_Fire_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Jungle_Trunk_Half' file /Server/Item/Items/Wood/Jungle/Wood_Jungle_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Azure_Trunk_Half' file /Server/Item/Items/Wood/Azure/Wood_Azure_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Banyan_Trunk_Half' file /Server/Item/Items/Wood/Banyan/Wood_Banyan_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Palo_Trunk_Half' file /Server/Item/Items/Wood/Palo/Wood_Palo_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Burnt_Trunk_Half' file /Server/Item/Items/Wood/Burnt/Wood_Burnt_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Maple_Trunk_Half' file /Server/Item/Items/Wood/Maple/Wood_Maple_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Fig_Blue_Trunk_Half' file /Server/Item/Items/Wood/Fig_Blue/Wood_Fig_Blue_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Amber_Trunk_Half' file /Server/Item/Items/Wood/Amber/Wood_Amber_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Wisteria_Wild_Trunk_Half' file /Server/Item/Items/Wood/Wisteria/Wood_Wisteria_Wild_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Bamboo_Trunk_Half_Deco' file /Server/Item/Items/Wood/Bamboo/Wood_Bamboo_Trunk_Half_Deco.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Redwood_Trunk_Half' file /Server/Item/Items/Wood/Redwood/Wood_Redwood_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Dry_Trunk_Half' file /Server/Item/Items/Wood/Dry/Wood_Dry_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Bamboo_Trunk_Half' file /Server/Item/Items/Wood/Bamboo/Wood_Bamboo_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Cedar_Trunk_Half' file /Server/Item/Items/Wood/Cedar/Wood_Cedar_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Spiral_Trunk_Half' file /Server/Item/Items/Wood/Spiral/Wood_Spiral_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Beech_Trunk_Half' file /Server/Item/Items/Wood/Beech/Wood_Beech_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Gumboab_Trunk_Half' file /Server/Item/Items/Wood/Gumboab/Wood_Gumboab_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Sallow_Trunk_Half' file /Server/Item/Items/Wood/Sallow/Wood_Sallow_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Aspen_Trunk_Half' file /Server/Item/Items/Wood/Aspen/Wood_Aspen_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Stormbark_Trunk_Half' file /Server/Item/Items/Wood/Stormbark/Wood_Stormbark_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Petrified_Trunk_Half' file /Server/Item/Items/Wood/Petrified/Wood_Petrified_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Crystal_Trunk_Half' file /Server/Item/Items/Wood/Crystal/Wood_Crystal_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Camphor_Trunk_Half' file /Server/Item/Items/Wood/Camphor/Wood_Camphor_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Windwillow_Trunk_Half' file /Server/Item/Items/Wood/Windwillow/Wood_Windwillow_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Palm_Trunk_Half' file /Server/Item/Items/Wood/Palm/Wood_Palm_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Poisoned_Trunk_Half' file /Server/Item/Items/Wood/Poisoned/Wood_Poisoned_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'Wood_Ice_Trunk_Half' file /Server/Item/Items/Wood/Ice/Wood_Ice_Trunk_Half.json: Recipe.BenchRequirement.0.Set[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Staff_Iron_InteractionVars_Staff_Cast_Summon_Charged_Interactions_0': Costs[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Staff_Thorium_InteractionVars_Staff_Cast_Summon_Charged_Interactions_0': Costs[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Template_Weapon_Crossbow_InteractionVars_Guard_Bash_Interactions_1': Effects, StatModifiers[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Tool_Sickle_Copper_InteractionVars_Swing_Left_Effect_Interactions_0': WorldSoundEventId[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Staff_Wood_InteractionVars_Staff_Cast_Summon_Charged_Interactions_0': Costs[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Staff_Bone_InteractionVars_Staff_Cast_Summon_Charged_Interactions_0': Costs[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Template_Weapon_Shield_InteractionVars_Guard_Bash_Interactions_1': Effects, StatModifiers[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Staff_Cobalt_InteractionVars_Staff_Cast_Summon_Charged_Interactions_0': Costs[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Tool_Sickle_Steel_Rusty_InteractionVars_Swing_Left_Effect_Interactions_0': WorldSoundEventId[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Tool_Sickle_Crude_InteractionVars_Swing_Right_Effect_Interactions_0': WorldSoundEventId[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Tool_Sickle_Steel_Rusty_InteractionVars_Swing_Right_Effect_Interactions_0': WorldSoundEventId[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Staff_Mithril_InteractionVars_Staff_Cast_Summon_Charged_Interactions_0': Costs[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Staff_Bo_Bamboo_InteractionVars_Staff_Cast_Summon_Charged_Interactions_0': Costs[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Staff_Wood_Rotten_InteractionVars_Staff_Cast_Summon_Charged_Interactions_0': Costs[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Staff_Frost_InteractionVars_Staff_Cast_Summon_Charged_Interactions_0': Costs[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Template_Weapon_Shortbow_InteractionVars_Guard_Bash_Interactions_1': Effects, StatModifiers[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Staff_Crystal_Red_InteractionVars_Staff_Cast_Summon_Charged_Interactions_0': Costs[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Staff_Wizard_InteractionVars_Staff_Cast_Summon_Charged_Interactions_0': Costs[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Tool_Sickle_Copper_InteractionVars_Swing_Right_Effect_Interactions_0': WorldSoundEventId[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Staff_Crystal_Flame_InteractionVars_Fireball_Impact_2_Interactions_0': EntityStatsOnHit[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Shield_Copper_InteractionVars_Guard_Bash_Interactions_0': Effects, StatModifiers[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Tool_Sickle_Iron_InteractionVars_Swing_Right_Effect_Interactions_0': WorldSoundEventId[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Tool_Sickle_Iron_InteractionVars_Swing_Left_Effect_Interactions_0': WorldSoundEventId[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Staff_Cane_InteractionVars_Staff_Cast_Summon_Charged_Interactions_0': Costs[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Staff_Copper_InteractionVars_Staff_Cast_Summon_Charged_Interactions_0': Costs[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Staff_Onion_InteractionVars_Staff_Cast_Summon_Charged_Interactions_0': Costs[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Staff_Doomed_InteractionVars_Staff_Cast_Summon_Charged_Interactions_0': Costs[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Staff_Wood_Kweebec_InteractionVars_Staff_Cast_Summon_Charged_Interactions_0': Costs[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Halloween_Broomstick_InteractionVars_Staff_Cast_Summon_Charged_Interactions_0': Costs[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Staff_Crystal_Flame_InteractionVars_Fireball_Impact_3_Interactions_0': EntityStatsOnHit[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Staff_Adamantite_InteractionVars_Staff_Cast_Summon_Charged_Interactions_0': Costs[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Staff_Crystal_Purple_InteractionVars_Staff_Cast_Summon_Charged_Interactions_0': Costs[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Tool_Sickle_Crude_InteractionVars_Swing_Left_Effect_Interactions_0': WorldSoundEventId[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Staff_Crystal_Fire_Trork_InteractionVars_Staff_Cast_Summon_Charged_Interactions_0': Costs[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Staff_Bronze_InteractionVars_Staff_Cast_Summon_Charged_Interactions_0': Costs[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Staff_Onyxium_InteractionVars_Staff_Cast_Summon_Charged_Interactions_0': Costs[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Soil_Quartzite_Gravel_Half_Interactions_Secondary_Interactions_0': Categories, Set[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Weapon_Staff_Bo_Wood_InteractionVars_Staff_Cast_Summon_Charged_Interactions_0': Costs[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '***Plant_Crop_Mushroom_Glowing_Orange_Interactions_Secondary_Interactions_0_Next': Effects[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '***Plant_Crop_Mushroom_Glowing_Red_Interactions_Secondary_Interactions_0_Next': Effects[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '***Plant_Crop_Mushroom_Glowing_Green_Interactions_Secondary_Interactions_0_Next': Effects[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '***Plant_Crop_Mushroom_Glowing_Violet_Interactions_Secondary_Interactions_0_Next': Effects[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '***Plant_Crop_Mushroom_Glowing_Purple_Interactions_Secondary_Interactions_0_Next': Effects[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '***Plant_Crop_Mushroom_Glowing_Blue_Interactions_Secondary_Interactions_0_Next': Effects[m
+[33m[2026/06/11 14:31:52   WARN]           [AssetStore|BlockType] Unused key(s) in 'Debug_Falling_Explosive': ExplosionConfig.Knockback.VelocityConfig.Direction[m
+[33m[2026/06/11 14:31:52   WARN]           [AssetStore|BlockType] Unused key(s) in 'Coop_Chicken': State.Id[m
+[33m[2026/06/11 14:31:52   WARN]           [AssetStore|BlockType] Unused key(s) in 'Soil_Dirt_Tilled': State.Id[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Teleporter_Interactions_Use_Interactions_0': Page.ActiveState, Page.WarpNameWordList[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '**Portal_Device_Interactions_Use_Interactions_0': Page.Config.GameplayConfig[m
+[33m[2026/06/11 14:31:52   WARN]           [AssetStore|BlockType] Unused key(s) in '*Prototype_Geyser_State_Definitions_Off': SoundEventId[m
+[33m[2026/06/11 14:31:52   WARN]           [AssetStore|BlockType] Unused key(s) in '*Prototype_Geyser_State_Definitions_On': SoundEventId[m
+[33m[2026/06/11 14:31:52   WARN]         [AssetStore|Interaction] Unused key(s) in '***Teleporter_State_Definitions_Active_Interactions_Use_Interactions_0': Page.ActiveState, Page.WarpNameWordList[m
+[m[2026/06/11 14:31:52   INFO]                   [ItemModule|P] Computed damage data for 0 of 0 weapon items[m
+[m[2026/06/11 14:31:52   INFO]                   [ItemModule|P] Computed damage data for 216 of 255 weapon items[m
+[33m[2026/06/11 14:31:52   WARN]      [AssetStore|GameplayConfig] Unused key(s) in 'Default' file /Server/GameplayConfigs/Default.json: Ping[m
+[33m[2026/06/11 14:31:52   WARN]      [AssetStore|GameplayConfig] Unused key(s) in 'Default_Instance' file /Server/GameplayConfigs/Default_Instance.json: Death.LoseItems[m
+[m[2026/06/11 14:31:52   INFO]            [AssetRegistryLoader] Took 2sec 55ms 830us 200ns to load all assets[m
+[m[2026/06/11 14:31:52   INFO]                         [Hytale] Loading assets from: /Server[m
+[m[2026/06/11 14:31:52   INFO]            [AssetRegistryLoader] Loading assets from /Server[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Asset key 'collector_block' for file '/Server/Item/Items/collector_block.json' has incorrect format! Expected: 'Collector_Block'[m
+[33m[2026/06/11 14:31:52   WARN]                [AssetStore|Item] Unused key(s) in 'collector_block' file /Server/Item/Items/collector_block.json: Id[m
+[33m[2026/06/11 14:31:52   WARN]           [AssetStore|BlockType] Asset key 'collector_block' has incorrect format! Expected: 'Collector_Block'[m
+[m[2026/06/11 14:31:52   INFO]                   [ItemModule|P] Computed damage data for 0 of 0 weapon items[m
+[m[2026/06/11 14:31:52   INFO]            [AssetRegistryLoader] Took 29ms 179us 300ns to load all assets[m
+[m[2026/06/11 14:31:52   INFO]                         [Hytale] Loading NPC assets phase...[m
+[m[2026/06/11 14:31:52   INFO]                          [NPC|P] Starting to load NPC builders![m
+[33m[2026/06/11 14:31:53   WARN]                          [NPC|P] Replacing asset 'Test_Patrol_Path' of file '/Server/NPC/Roles/_Core/Tests_Development/Test_Patrol_Path.json' with other file '/Server/NPC/Roles/_Core/Tests/Paths/Test_Patrol_Path.json'[m
+[m[2026/06/11 14:31:53   INFO]                          [NPC|P] Validating loaded NPC configurations...[m
+[33m[2026/06/11 14:31:53   WARN]                          [NPC|P] Animation Eat does not exist for model Trillodon![m
+[33m[2026/06/11 14:31:53   WARN]                          [NPC|P] Animation Alerted does not exist for model Kweebec_Rootling![m
+[33m[2026/06/11 14:31:53   WARN]                          [NPC|P] Animation Moo does not exist for model Bison_Calf![m
+[33m[2026/06/11 14:31:53   WARN]                          [NPC|P] Animation Eat does not exist for model Lizard_Sand![m
+[33m[2026/06/11 14:31:53   WARN]                          [NPC|P] Animation Swipe does not exist for model Goblin_Ogre![m
+[33m[2026/06/11 14:31:53   WARN]                          [NPC|P] Animation Throw does not exist for model Goblin_Ogre![m
+[33m[2026/06/11 14:31:53   WARN]                          [NPC|P] Animation Alerted does not exist for model Scarak_Broodmother![m
+[33m[2026/06/11 14:31:53   WARN]                          [NPC|P] Animation Alerted does not exist for model Scarak_Broodmother![m
+[33m[2026/06/11 14:31:53   WARN]                          [NPC|P] Animation Alerted does not exist for model Scarak_Broodmother![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Sleep does not exist for model Wraith_Lantern![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Alerted does not exist for model Wraith_Lantern![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Laydown does not exist for model Wraith_Lantern![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Wake does not exist for model Wraith_Lantern![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Eat does not exist for model Spark_Living![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Swipe does not exist for model Goblin![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Sleep does not exist for model Slug_Magma![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Alerted does not exist for model Slug_Magma![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Laydown does not exist for model Slug_Magma![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Wake does not exist for model Slug_Magma![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Idle does not exist for model Tuluk_Fisherman![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Eat does not exist for model Hatworm![m
+[m[2026/06/11 14:31:54   INFO]                          [NPC|P] Validation complete.[m
+[m[2026/06/11 14:31:54   INFO]                          [NPC|P] Loaded 973 NPC configurations, Test: 261, Component: 144, Abstract: 53, Variant: 456, Generic: 61[m
+[m[2026/06/11 14:31:54   INFO]                          [NPC|P] Starting to load NPC builders![m
+[m[2026/06/11 14:31:54   INFO]                          [NPC|P] Validating loaded NPC configurations...[m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Eat does not exist for model Trillodon![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Alerted does not exist for model Kweebec_Rootling![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Moo does not exist for model Bison_Calf![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Eat does not exist for model Lizard_Sand![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Swipe does not exist for model Goblin_Ogre![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Throw does not exist for model Goblin_Ogre![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Alerted does not exist for model Scarak_Broodmother![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Alerted does not exist for model Scarak_Broodmother![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Alerted does not exist for model Scarak_Broodmother![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Sleep does not exist for model Wraith_Lantern![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Alerted does not exist for model Wraith_Lantern![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Laydown does not exist for model Wraith_Lantern![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Wake does not exist for model Wraith_Lantern![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Eat does not exist for model Spark_Living![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Swipe does not exist for model Goblin![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Sleep does not exist for model Slug_Magma![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Alerted does not exist for model Slug_Magma![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Laydown does not exist for model Slug_Magma![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Wake does not exist for model Slug_Magma![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Idle does not exist for model Tuluk_Fisherman![m
+[33m[2026/06/11 14:31:54   WARN]                          [NPC|P] Animation Eat does not exist for model Hatworm![m
+[m[2026/06/11 14:31:54   INFO]                          [NPC|P] Validation complete.[m
+[m[2026/06/11 14:31:54   INFO]                          [NPC|P] Loaded 973 NPC configurations[m
+[m[2026/06/11 14:31:54   INFO]                         [Hytale] Loading NPC assets phase completed! Boot time 5sec 723ms 696us 300ns, Took 1sec 293ms 682us[m
+[m[2026/06/11 14:31:54   INFO]                         [Hytale] Validating Spawn assets phase...[m
+[m[2026/06/11 14:31:54   INFO]                         [Hytale] Spawn assets validation phase completed! Boot time 5sec 724ms 916us 200ns, Took 1ms 110us 700ns[m
+[m[2026/06/11 14:31:54   INFO]                   [HytaleServer] Starting plugin manager...[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:AccessControlModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:AnchorActionModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:AssetModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:BlockSetModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:CollisionModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:CommandMacro[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:ConsoleModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:CosmeticsModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:CrouchSlide[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:DebugPlugin[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:DiscoveryModule[m
+[m[2026/06/11 14:31:54   INFO]                [HytaleGenerator] Using 21 out of 24 available threads.[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:HytaleGenerator[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:ItemModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:LANDiscovery[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:LegacyModule[m
+[m[2026/06/11 14:31:54   INFO]               [LiveConfigModule] LiveConfig starting (patchline=release, os=windows, arch=amd64)[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:LiveConfigModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Mantling[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:MigrationModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:PermissionsModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:SafetyRoll[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:ServerManager[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:SplitVelocity[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:SprintForce[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:TagSet[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:TimeModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Universe[m
+[m[2026/06/11 14:31:54   INFO]                [ServerManager|P] Listening on /[0:0:0:0:0:0:0:0]:5520 and took 2ms 48us 200ns[m
+[33m[2026/06/11 14:31:54   WARN]                   [UpdateModule] Update checker disabled: invalid folder layout. Expected to run from Server/ with Assets.zip and start.sh/bat in parent directory.[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:UpdateModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:WorldLocationCondition[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:BlockHealthModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:BlockModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:BlockTick[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:BlockTypeModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:CommonAssetModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:EntityModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:FlyCameraModule[m
+[m[2026/06/11 14:31:54   INFO]                [ServerManager|P] Listening on /0.0.0.0:5520 and took 872us 100ns[m
+[m[2026/06/11 14:31:54   INFO]                [ServerManager|P] Listening on /[0:0:0:0:0:0:0:1]:5520 and took 805us 300ns[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:I18nModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Model[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:RandomTick[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:ServerPlayerListModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:TelemetryModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Ambience[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:AssetEditor[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Audio[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:FallingBlocks[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Fluid[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:InteractionModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Parkour[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:PrefabSpawnerModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:ProjectileModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Reputation[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Stash[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Teleport[m
+[m[2026/06/11 14:31:54   INFO]                  [VoiceModule|P] [Voice] Started position cache update task (100ms interval)[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:VoiceModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Weather[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:WorldGen[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:BlockPhysics[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:BuilderTools[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:ConnectedBlocksModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Crafting[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Deployables[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:EntityStatsModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Locate[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Objectives[m
+[m[2026/06/11 14:31:54   INFO]                  [World|default] Loading world 'default' with generator type: 'HytaleWorldGenProvider{name='Default', version=0.0.0, path='null'}' and chunk storage: 'DefaultChunkStorageProvider{DEFAULT=IndexedStorageChunkStorageProvider{}}'...[m
+[m[2026/06/11 14:31:54   INFO]                [BarterShopState] No saved barter shop state found, starting fresh[m
+[m[2026/06/11 14:31:54   INFO]                         [Shop|P] Barter shop state initialized[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Shop[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:SingleplayerModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Teleporter[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:BlockSpawner[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:EntityUIModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Farming[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Instances[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:ObjectiveReputation[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:ObjectiveShop[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Path[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:ShopReputation[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:StaminaModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:CreativeHub[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:DamageModule[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Camera[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:NPC[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Flock[m
+[m[2026/06/11 14:31:54   INFO]                  [World|default] Added world 'default' - Seed: 1781188314137, GameTime: 0001-01-01T05:30:00Z[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Memories[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Mounts[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:NPCCombatActionEvaluator[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:NPCEditor[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:NPCReputation[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:NPCShop[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Portals[m
+[33m[2026/06/11 14:31:54   WARN]                     [Spawning|P] NPCSpawn Spawns_Zone2_Fish_Shores references multiple times NPC Jellyfish_Blue. Ignoring all but first.[m
+[33m[2026/06/11 14:31:54   WARN]                     [Spawning|P] NPCSpawn Wander_Zone2_Tier2 references multiple times NPC Skeleton_Sand_Guard_Wander. Ignoring all but first.[m
+[m[2026/06/11 14:31:54   INFO]                 [WorldGenerator] Loading world-gen with the following asset-packs (highest priority first):[m
+[m[2026/06/11 14:31:54   INFO]                 [WorldGenerator] - [  0] Hytale:Hytale:0.0.0 - [C:\Users\tmpac\AppData\Roaming\Hytale\install\release\package\game\latest\Assets.zip][m
+[m[2026/06/11 14:31:54   INFO]                     [Spawning|P] Successfully set up 96 world spawn configurations[m
+[m[2026/06/11 14:31:54   INFO]                     [Spawning|P] Successfully set up 84 beacon spawn configurations[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Spawning[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:TriggerVolumes[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:Beds[m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin Hytale:NPCObjectives[m
+[m[2026/06/11 14:31:54   INFO]           [AutomaticCollector|P] AutomaticCollector : démarré ![m
+[m[2026/06/11 14:31:54   INFO]                  [PluginManager] Enabled plugin com.automaticollector:AutomaticCollector[m
+[m[2026/06/11 14:31:54   INFO]                   [HytaleServer] Plugin manager started! Startup time so far: 5sec 760ms 20us 900ns[m
+[m[2026/06/11 14:31:54   INFO]                   [HytaleServer] Getting Hytale Universe ready...[m
+[m[2026/06/11 14:31:54   INFO]                 [WorldGenerator] Set prefab-loader config: path=/Server/World/Default, store=ASSETS[m
+[m[2026/06/11 14:31:54   INFO]                 [WorldGenerator] Initialized ChunkGenerator-0 executor[m
+[m[2026/06/11 14:31:55   INFO]                 [WorldGenerator] Found location for unique zone 'Zone1_Spawn' -> Position: {1092, 127}, Score: 88.25%, Time: 2ms[m
+[m[2026/06/11 14:31:55   INFO]                 [WorldGenerator] Found location for unique zone 'Zone1_Temple' -> Position: {1038, 370}, Score: 81.28%, Time: 0ms[m
+[m[2026/06/11 14:31:55   INFO]                [World|default|M] Initializing world map generator: com.hypixel.hytale.server.worldgen.map.GeneratorChunkWorldMap@777e972a[m
+[m[2026/06/11 14:31:55   INFO]                [World|default|M] Generating Points of Interest...[m
+[m[2026/06/11 14:31:55   INFO]                [World|default|M] Finished Generating Points of Interest![m
+[m[2026/06/11 14:31:55   INFO]           [TriggerVolumesPlugin] Loaded 0 trigger volumes and 0 groups for world 'default'[m
+[m[2026/06/11 14:31:55   INFO]                     [Teleport|P] Loaded 0 warps (No warps.json found)[m
+[m[2026/06/11 14:31:55   INFO]                   [HytaleServer] Universe ready![m
+[m[2026/06/11 14:31:55   INFO]                [TelemetryModule] Sending server start telemetry...[m
+[m[2026/06/11 14:31:55   INFO]                  [AssetModule|P] Total Loaded Assets: Interaction: 7437, BlockType: 5753, RootInteraction: 5503, Item: 3690, CraftingRecipe: 1947, ParticleSpawner: 1651, SoundEvent: 1178, ItemDropList: 958, ParticleSystem: 569, MusicContainer: 543, ModelAsset: 437, BlockBoundingBoxes: 245, SpawnMarker: 244, Condition: 234, AmbienceFX: 207, ResourceType: 181, ItemPlayerAnimations: 177, TagPattern: 176, EntityEffect: 170, Environment: 123, AssignmentsAsset: 118, ProjectileConfig: 111, AudioCategory: 100, WorldNPCSpawn: 96, CombatActionOption: 89, Weather: 88, Projectile: 87, BeaconNPCSpawn: 84, PrefabListAsset: 77, NPCGroup: 71, BiomeAsset: 70, Trail: 59, FlockAsset: 58, BlockSet: 57, BlockSoundSet: 55, BalanceAsset: 49, CameraShake: 49, CameraEffect: 49, BlockSpawnerTable: 46, BlockGroup: 43, ScriptedBrushAsset: 39, ItemSoundSet: 36, ModelVFX: 33, BlockParticleSet: 30, ReverbEffect: 29, AttitudeGroup: 26, ItemToolSpec: 17, Fluid: 16, WorldStructureAsset: 15, DamageCause: 15, BlockTypeListAsset: 13, EntityStatType: 13, ViewBobbing: 12, ItemQuality: 12, PhysicalMaterial: 12, ResponseCurve: 12, ObjectiveAsset: 12, BlockMigration: 11, MacroCommandBuilder: 11, CustomConnectedBlockTemplateAsset: 11, DensityAsset: 10, PortalType: 5, FluidFX: 5, GameplayConfig: 5, BlockBreakingDecal: 4, GrowthModifierAsset: 4, ObjectiveLocationMarkerAsset: 4, ItemCategory: 4, EqualizerEffect: 3, ItemReticleConfig: 3, SpawnSuppression: 3, UnarmedInteractions: 3, MovementConfig: 3, RepulsionConfig: 2, BarterShopAsset: 2, SoundSet: 2, AudioState: 2, ObjectiveLineAsset: 2, HitboxCollisionConfig: 2, EntityUIComponent: 2, GameModeType: 2, BuilderToolItemReferenceAsset: 1, TriggerEffectAsset: 1, ItemAttitudeGroup: 1, PropAsset: 1, FarmingCoopAsset: 1, FieldcraftCategory: 1, SettingsAsset: 1, WordList: 1, ReachLocationMarkerAsset: 1, PrefabEditorCreationSettings: 1, PropDistributionAsset: 1, PositionProviderAsset: 1, ReputationRank: 0, WorldGenModifier: 0, ReputationGroup: 0, BlockMaskAsset: 0, EmoteAsset: 0, DeployableSpawner: 0, ShopAsset: 0[m
+[m[2026/06/11 14:31:55   INFO]                   [HytaleServer] [0;32m===============================================================================================[m
+[m[2026/06/11 14:31:55   INFO]                   [HytaleServer] [0;32m         Hytale Server Booted! [Multiplayer, Fresh Universe] took 6sec 812ms 500us 300ns[m
+[m[2026/06/11 14:31:55   INFO]                   [HytaleServer] [0;32m===============================================================================================[m
+[33m[2026/06/11 14:31:55   WARN]                   [HytaleServer] [0;31mNo server tokens configured. Use /auth login to authenticate.[m
+Terminer le programme de commandes (O/N)�? 
+^C

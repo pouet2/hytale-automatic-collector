@@ -1,0 +1,62 @@
+$C = "../Common.ui";
+
+Group {
+  LayoutMode: Center;
+
+  Group #CollectorPanel {
+    Anchor: (Width: 600, Height: 460);
+    Background: (Color: #1a2530(0.95));
+    LayoutMode: Top;
+    Padding: (Full: 16);
+
+    Label #Title {
+      Text: "Automatic Collector";
+      Style: (FontSize: 24, TextColor: #FFFFFF, RenderBold: true, HorizontalAlignment: Center);
+      Anchor: (Height: 40);
+    }
+
+    // Browse mode: all available items grouped by category
+    $C.@DropdownBox #ItemDropdown {
+      @Anchor = (Top: 8, Width: 420);
+    }
+
+    // Targeted mode: search field (validated with Enter key)
+    TextField #SearchInput {
+      Style: $C.@DefaultInputFieldStyle;
+      Background: $C.@InputBoxBackground;
+      Anchor: (Top: 12, Width: 420, Height: 38);
+      Padding: (Horizontal: 10);
+    }
+
+    // Search results appear here (only after pressing Enter)
+    Group #ResultsList {
+      LayoutMode: Top;
+      Anchor: (Top: 8, Height: 140);
+    }
+
+    // Selected item + available quantity
+    Label #SelectionInfo {
+      Text: "No item selected";
+      Style: (FontSize: 16, TextColor: #96a9be);
+      Anchor: (Top: 8, Height: 24);
+    }
+
+    Group #CollectRow {
+      LayoutMode: Left;
+      Anchor: (Top: 8, Height: 40);
+
+      TextField #QuantityInput {
+        Style: $C.@DefaultInputFieldStyle;
+        Background: $C.@InputBoxBackground;
+        Anchor: (Width: 120, Height: 38);
+        Padding: (Horizontal: 10);
+      }
+
+      TextButton #CollectButton {
+        Text: "Collect";
+        Style: $C.@DefaultTextButtonStyle;
+        Anchor: (Left: 12, Width: 120, Height: 40);
+      }
+    }
+  }
+}

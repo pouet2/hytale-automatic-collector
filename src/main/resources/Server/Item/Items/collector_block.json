@@ -1,0 +1,35 @@
+{
+  "TranslationProperties": {
+    "Name": "items.collector_block.name",
+    "Description": "items.collector_block.description"
+  },
+  "Id": "Collector_Block",
+  "MaxStack": 1,
+  "Categories": ["Blocks.Utility"],
+  "PlayerAnimationsId": "Block",
+  "Set": "Rock_Stone",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Cube",
+    "Group": "Stone",
+    "Flags": {},
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Rocks",
+        "ItemId": "collector_block"
+      }
+    },
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "Simple"
+          }
+        ]
+      }
+    },
+    "Textures": [{ "All": "BlockTextures/Rock_Stone.png" }],
+    "BlockSoundSetId": "Stone",
+    "BlockBreakingDecalId": "Breaking_Decals_Rock"
+  }
+}

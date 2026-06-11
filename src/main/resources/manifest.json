@@ -1,22 +1,8 @@
 {
-    "Group": "Example",
-    "Name": "ExamplePlugin",
-    "Version": "0.0.2",
-    "Description": "An example plugin for HyTale!",
-    "Authors": [
-        {
-            "Name": "It's you!"
-        }
-    ],
-    "Website": "example.org",
-    "ServerVersion": "2026.02.17-255364b8e",
-    "Dependencies": {
-        
-    },
-    "OptionalDependencies": {
-        
-    },
-    "DisabledByDefault": false,
-    "Main": "org.example.plugin.ExamplePlugin",
+    "Group": "com.automaticollector",
+    "Name": "AutomaticCollector",
+    "Version": "0.0.1",
+    "ServerVersion": "*",
+    "Main": "com.automaticollector.AutomaticCollectorPlugin",
     "IncludesAssetPack": true
 }

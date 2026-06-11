@@ -49,9 +49,13 @@ javadoc {
 // compile against their code without bundling it. When a local install is
 // present, we still use its jar for launching the server in IDE run configs.
 dependencies {
-    compileOnly("com.hypixel.hytale:Server:$hytale_build")
     if (hasHytaleHome) {
+        // Compile against the locally installed server jar to guarantee
+        // API compatibility between compile time and runtime
+        compileOnly(files("$hytaleHome/install/$patchline/package/game/latest/Server/HytaleServer.jar"))
         runtimeOnly(files("$hytaleHome/install/$patchline/package/game/latest/Server/HytaleServer.jar"))
+    } else {
+        compileOnly("com.hypixel.hytale:Server:$hytale_build")
     }
 
     // Your dependencies here
@@ -131,8 +135,9 @@ if (hasHytaleHome) {
         mainClass = 'com.hypixel.hytale.Main'
         classpath = files(serverJar)
         workingDir = serverRunDir.absolutePath
+        standardInput = System.in
         doFirst {
-            def modPaths = [shadowJarTask.get().archiveFile.get().asFile.absolutePath]
+            def modPaths = [shadowJarTask.get().archiveFile.get().asFile.parentFile.absolutePath]
             if (load_user_mods.toBoolean()) {
                 modPaths << "${hytaleHome}/UserData/Mods"
             }
