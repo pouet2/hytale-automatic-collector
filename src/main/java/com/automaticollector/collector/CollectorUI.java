@@ -36,6 +36,11 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
     // All searches filter this cache: no rescan, no extra spatial queries.
     private Map<String, Integer> cachedContents = Map.of();
     private Map<String, Integer> chestCountsByItem = Map.of();
+    // Hierarchical cache: category -> (itemId -> quantity), categories sorted by item count desc
+    private java.util.LinkedHashMap<String, TreeMap<String, Integer>> byCategory = new java.util.LinkedHashMap<>();
+
+    // Currently browsed category (server-side state)
+    private String currentCategory = null;
 
     // Currently selected item (server-side state)
     private String selectedItemId = null;
@@ -73,16 +78,7 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
         }
         chestCountsByItem = counts;
 
-        // Populate the dropdown, grouped by item category
-        commandBuilder.set("#ItemDropdown.Entries", buildDropdownEntries());
-
-        // Dropdown selection -> server stores the selected item
-        eventBuilder.addEventBinding(
-                CustomUIEventBindingType.ValueChanged,
-                "#ItemDropdown",
-                EventData.of("@Selected", "#ItemDropdown.Value"),
-                false
-        );
+        rebuildCategoryCache();
 
         // Checkbox to always keep at least one item in each chest
         eventBuilder.addEventBinding(
@@ -109,6 +105,17 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
                         .append("@Quantity", "#QuantityInput.Value"),
                 false
         );
+
+        // Populate the category dropdown
+        commandBuilder.set("#CategoryDropdown.Entries", buildCategoryEntries());
+
+        // Category selection -> server fills the item dropdown
+        eventBuilder.addEventBinding(
+                CustomUIEventBindingType.ValueChanged,
+                "#CategoryDropdown",
+                EventData.of("@Category", "#CategoryDropdown.Value"),
+                false
+        );
     }
 
     @Override
@@ -127,6 +134,16 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
                 update.set("#MaxQuantityLabel.Text", "/ " + computeMax(selectedItemId));
                 sendUpdate(update, false);
             }
+            return;
+        }
+
+        // Category selected: fill the item dropdown with that category's items
+        if (data.category != null) {
+            currentCategory = data.category;
+            UICommandBuilder update = new UICommandBuilder();
+            UIEventBuilder events = new UIEventBuilder();
+            buildItemList(update, events, data.category);
+            sendUpdate(update, events, false);
             return;
         }
 
@@ -169,11 +186,16 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
 
             // Refresh the cache and the UI feedback
             cachedContents = ChestScanner.aggregateContents(scan.containers());
+            rebuildCategoryCache();
             UICommandBuilder update = new UICommandBuilder();
-            update.set("#SelectionInfo.Text",
-                    "Collected " + delivered + "x " + selectedItemId);
-            update.set("#ItemDropdown.Entries", buildDropdownEntries());
-            sendUpdate(update, false);
+            UIEventBuilder events = new UIEventBuilder();
+            update.set("#SelectionInfo.Text", "Collected " + delivered + "x " + selectedItemId);
+            //update.set("#CategoryDropdown.Entries", buildCategoryEntries());
+            if (currentCategory != null) {
+                buildItemList(update, events, currentCategory);
+            }
+            update.set("#MaxQuantityLabel.Text", "/ " + computeMax(selectedItemId));
+            sendUpdate(update, events, false);
             return;
         }
     }
@@ -182,26 +204,51 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
      * Builds the dropdown entries from the cached scan,
      * grouped and sorted by item category.
      */
-    private ObjectList<DropdownEntryInfo> buildDropdownEntries() {
-        // TreeMap sorts categories alphabetically
-        TreeMap<String, TreeMap<String, Integer>> grouped = new TreeMap<>();
-        for (Map.Entry<String, Integer> e : cachedContents.entrySet()) {
-            String category = lookupCategory(e.getKey());
-            grouped.computeIfAbsent(category, k -> new TreeMap<>())
-                    .put(e.getKey(), e.getValue());
-        }
-
+    private ObjectList<DropdownEntryInfo> buildCategoryEntries() {
         ObjectList<DropdownEntryInfo> entries = new ObjectArrayList<>();
-        for (Map.Entry<String, TreeMap<String, Integer>> cat : grouped.entrySet()) {
-            for (Map.Entry<String, Integer> item : cat.getValue().entrySet()) {
-                String label = "[" + cat.getKey() + "] " + item.getKey() + " (x" + item.getValue() + ")";
-                entries.add(new DropdownEntryInfo(
-                        LocalizableString.fromString(label),
-                        item.getKey()
-                ));
-            }
+        for (Map.Entry<String, TreeMap<String, Integer>> cat : byCategory.entrySet()) {
+            entries.add(new DropdownEntryInfo(
+                    categoryLabel(cat.getKey()),
+                    cat.getKey()
+            ));
         }
         return entries;
+    }
+
+    /** Fills the item list with icon rows for the given category. */
+    /** Fills the item list with icon rows for the given category. */
+    private void buildItemList(
+            @Nonnull UICommandBuilder commandBuilder,
+            @Nonnull UIEventBuilder eventBuilder,
+            @Nonnull String category
+    ) {
+        commandBuilder.clear("#ItemList");
+        TreeMap<String, Integer> items = byCategory.get(category);
+        if (items == null) return;
+
+        int i = 0;
+        for (Map.Entry<String, Integer> item : items.entrySet()) {
+            String selector = "#ItemList[" + i + "]";
+            commandBuilder.append("#ItemList", "Pages/ItemRow.ui");
+            commandBuilder.set(selector + " #Icon.ItemId", item.getKey());
+
+            // Translated display name, with raw ID fallback for custom items
+            Item asset = Item.getAssetMap().getAsset(item.getKey());
+            if (asset != null) {
+                commandBuilder.set(selector + " #Name.TextSpans", asset.getTranslationMessage());
+            } else {
+                commandBuilder.set(selector + " #Name.Text", item.getKey());
+            }
+
+            commandBuilder.set(selector + " #Quantity.Text", "x" + item.getValue());
+            eventBuilder.addEventBinding(
+                    CustomUIEventBindingType.Activating,
+                    selector,
+                    EventData.of("Selected", item.getKey()),
+                    false
+            );
+            i++;
+        }
     }
 
     /**
@@ -254,7 +301,12 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
 
         selectedItemId = itemId;
         UICommandBuilder update = new UICommandBuilder();
-        update.set("#SelectionInfo.Text", itemId);
+        Item asset = Item.getAssetMap().getAsset(itemId);
+        if (asset != null) {
+            update.set("#SelectionInfo.TextSpans", asset.getTranslationMessage());
+        } else {
+            update.set("#SelectionInfo.Text", itemId);
+        }
         update.set("#MaxQuantityLabel.Text", "/ " + computeMax(itemId));
         sendUpdate(update, false);
     }
@@ -274,6 +326,8 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
                                 (d, v) -> d.selected = v, d -> d.selected)
                         .addField(new KeyedCodec<>("@Quantity", Codec.INTEGER),
                                 (d, v) -> d.quantity = v, d -> d.quantity)
+                        .addField(new KeyedCodec<>("@Category", Codec.STRING),
+                                (d, v) -> d.category = v, d -> d.category)
 
                         .build();
 
@@ -282,6 +336,7 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
         public String selected;
         public Integer quantity;
         public Boolean keepOneToggled;
+        public String category;
 
     }
 
@@ -293,4 +348,27 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
                 ? Math.max(0, available - chestCountsByItem.getOrDefault(itemId, 0))
                 : available;
     }
+
+    private void rebuildCategoryCache() {
+        TreeMap<String, TreeMap<String, Integer>> grouped = new TreeMap<>();
+        for (Map.Entry<String, Integer> e : cachedContents.entrySet()) {
+            grouped.computeIfAbsent(lookupCategory(e.getKey()), k -> new TreeMap<>())
+                    .put(e.getKey(), e.getValue());
+        }
+        byCategory = grouped.entrySet().stream()
+                .sorted((a, b) -> Integer.compare(b.getValue().size(), a.getValue().size()))
+                .collect(java.util.stream.Collectors.toMap(
+                        Map.Entry::getKey, Map.Entry::getValue,
+                        (a, b) -> a, java.util.LinkedHashMap::new));
+    }
+
+    private LocalizableString categoryLabel(String category) {
+        // "Blocks.Rocks" -> "rocks" -> "ui.itemcategory.rocks"
+        String suffix = category.contains(".")
+                ? category.substring(category.lastIndexOf('.') + 1)
+                : category;
+        return LocalizableString.fromMessageId("server.ui.itemcategory." + suffix.toLowerCase());
+    }
+
+
 }

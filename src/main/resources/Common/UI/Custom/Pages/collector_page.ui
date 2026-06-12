@@ -4,7 +4,7 @@ Group {
   LayoutMode: Center;
 
   Group #CollectorPanel {
-    Anchor: (Width: 600, Height: 460);
+    Anchor: (Width: 600, Height: 640);
     Background: (Color: #1a2530(0.95));
     LayoutMode: Top;
     Padding: (Full: 16);
@@ -15,10 +15,18 @@ Group {
       Anchor: (Height: 40);
     }
 
-    // Browse mode: all available items grouped by category
-    $C.@DropdownBox #ItemDropdown {
+    // Browse mode: category first, then items of that category
+    $C.@DropdownBox #CategoryDropdown {
       @Anchor = (Top: 8, Width: 420);
     }
+
+    // Items of the selected category (icon + name + quantity, clickable)
+    Group #ItemList {
+        LayoutMode: TopScrolling;
+        ScrollbarStyle: $C.@DefaultScrollbarStyle;
+        FlexWeight: 1;
+        Anchor: (Top: 8);
+      }
 
     // Targeted mode: search field (validated with Enter key)
     TextField #SearchInput {
@@ -30,9 +38,10 @@ Group {
 
     // Search results appear here (only after pressing Enter)
     Group #ResultsList {
-      LayoutMode: Top;
-      Anchor: (Top: 8, Height: 140);
-    }
+        LayoutMode: TopScrolling;
+        ScrollbarStyle: $C.@DefaultScrollbarStyle;
+        Anchor: (Top: 8, Height: 120);
+      }
 
     // Selected item + available quantity
     Label #SelectionInfo {

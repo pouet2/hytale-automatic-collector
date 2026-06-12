@@ -1,0 +1,21 @@
+Button #Button {
+  LayoutMode: Left;
+  Anchor: (Height: 44);
+  Padding: (Full: 6);
+  Style: (
+    Hovered: (Background: #000000(0.2)),
+    Pressed: (Background: #ffffff(0.08))
+  );
+  ItemIcon #Icon {
+    Anchor: (Width: 32, Height: 32);
+  }
+  Label #Name {
+    Padding: (Horizontal: 10, Vertical: 5);
+    Style: (RenderBold: true);
+    FlexWeight: 1;
+  }
+  Label #Quantity {
+    Padding: (Horizontal: 10, Vertical: 5);
+    Style: (TextColor: #ffffff(0.6));
+  }
+}
