@@ -41,15 +41,35 @@ Group {
       Anchor: (Top: 8, Height: 24);
     }
 
+    Group #KeepOneRow {
+      LayoutMode: Left;
+      Anchor: (Top: 8, Height: 30);
+
+      $C.@CheckBox #KeepOneCheckbox {
+        Anchor: (Width: 26, Height: 26);
+        Value: true;
+      }
+
+      Label {
+        Text: "Keep one item per chest (for sorting systems)";
+        Style: (FontSize: 14, TextColor: #96a9be, VerticalAlignment: Center);
+        Anchor: (Left: 10);
+      }
+    }
+
     Group #CollectRow {
       LayoutMode: Left;
       Anchor: (Top: 8, Height: 40);
 
-      TextField #QuantityInput {
-        Style: $C.@DefaultInputFieldStyle;
-        Background: $C.@InputBoxBackground;
-        Anchor: (Width: 120, Height: 38);
-        Padding: (Horizontal: 10);
+      $C.@NumberField #QuantityInput {
+        @Anchor = (Width: 120);
+        Format: (MaxDecimalPlaces: 0, Step: 1, Placeholder: "0");
+      }
+
+      Label #MaxQuantityLabel {
+        Text: "";
+        Style: (FontSize: 16, TextColor: #96a9be, VerticalAlignment: Center);
+        Anchor: (Left: 8, Width: 80);
       }
 
       TextButton #CollectButton {

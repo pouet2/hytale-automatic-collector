@@ -33,6 +33,7 @@ public class ItemCollector {
             @Nonnull List<ItemContainer> containers,
             @Nonnull String itemId,
             int requested,
+            boolean keepOne,
             @Nonnull Ref<EntityStore> playerRef,
             @Nonnull ComponentAccessor<EntityStore> accessor
     ) {
@@ -42,18 +43,24 @@ public class ItemCollector {
         for (ItemContainer container : containers) {
             if (remaining <= 0) break;
 
-            // Snapshot matching slots first: never mutate while iterating
             List<SlotEntry> matchingSlots = new ArrayList<>();
             container.forEach((slot, stack) -> {
                 if (stack == null || stack.isEmpty()) return;
                 if (!stack.getItemId().equals(itemId)) return;
                 matchingSlots.add(new SlotEntry(slot, stack.getQuantity()));
             });
+            if (matchingSlots.isEmpty()) continue;
+
+            // With keep-one: leave at least 1 item of this type in this chest
+            int containerTotal = matchingSlots.stream().mapToInt(SlotEntry::quantity).sum();
+            int takeableFromContainer = keepOne ? containerTotal - 1 : containerTotal;
+            if (takeableFromContainer <= 0) continue;
+
 
             for (SlotEntry entry : matchingSlots) {
-                if (remaining <= 0) break;
+                if (remaining <= 0 || takeableFromContainer <= 0) break;
 
-                int toTake = Math.min(remaining, entry.quantity());
+                int toTake = Math.min(Math.min(remaining, takeableFromContainer), entry.quantity());
 
                 // Remove from the chest
                 ItemStackSlotTransaction removal =
@@ -64,25 +71,23 @@ public class ItemCollector {
                 // Give to the player
                 ItemStackTransaction give = Player.giveItem(removed, playerRef, accessor);
                 if (!give.succeeded()) {
-                    // Nothing fit at all: put everything back and stop
                     container.addItemStack(removed);
                     return delivered;
                 }
-                
+
                 ItemStack leftover = give.getRemainder();
                 int given = removed.getQuantity()
                         - (leftover == null || leftover.isEmpty() ? 0 : leftover.getQuantity());
 
-                // Never destroy items: put back what did not fit
                 if (leftover != null && !leftover.isEmpty()) {
                     container.addItemStack(leftover);
-                    // Player inventory is full, no point continuing
                     delivered += given;
                     return delivered;
                 }
 
                 delivered += given;
                 remaining -= given;
+                takeableFromContainer -= given;
             }
         }
         return delivered;

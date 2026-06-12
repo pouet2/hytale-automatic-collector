@@ -9,6 +9,7 @@ import com.hypixel.hytale.protocol.packets.interface_.CustomPageLifetime;
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
 import com.hypixel.hytale.server.core.asset.type.item.config.Item;
 import com.hypixel.hytale.server.core.entity.entities.player.pages.InteractiveCustomUIPage;
+import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
 import com.hypixel.hytale.server.core.ui.DropdownEntryInfo;
 import com.hypixel.hytale.server.core.ui.LocalizableString;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
@@ -34,9 +35,13 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
     // Cached scan result: itemId -> total quantity. Filled once on page open.
     // All searches filter this cache: no rescan, no extra spatial queries.
     private Map<String, Integer> cachedContents = Map.of();
+    private Map<String, Integer> chestCountsByItem = Map.of();
 
     // Currently selected item (server-side state)
     private String selectedItemId = null;
+
+    // Server-side state of the keep-one checkbox (default: enabled, matches the UI)
+    private boolean keepOneState = true;
 
     public CollectorUI(@Nonnull PlayerRef playerRef, @Nonnull World world, int blockX, int blockY, int blockZ) {
         super(playerRef, CustomPageLifetime.CanDismiss, CollectorEventData.CODEC);
@@ -58,6 +63,15 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
         // Single scan on page open, cached for all later filtering
         ChestScanner.ScanResult scan = ChestScanner.scanAround(world, blockX, blockY, blockZ);
         cachedContents = ChestScanner.aggregateContents(scan.containers());
+        Map<String, Integer> counts = new java.util.HashMap<>();
+        for (ItemContainer c : scan.containers()) {
+            java.util.Set<String> seen = new java.util.HashSet<>();
+            c.forEach((slot, stack) -> {
+                if (stack != null && !stack.isEmpty()) seen.add(stack.getItemId());
+            });
+            seen.forEach(id -> counts.merge(id, 1, Integer::sum));
+        }
+        chestCountsByItem = counts;
 
         // Populate the dropdown, grouped by item category
         commandBuilder.set("#ItemDropdown.Entries", buildDropdownEntries());
@@ -67,6 +81,14 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
                 CustomUIEventBindingType.ValueChanged,
                 "#ItemDropdown",
                 EventData.of("@Selected", "#ItemDropdown.Value"),
+                false
+        );
+
+        // Checkbox to always keep at least one item in each chest
+        eventBuilder.addEventBinding(
+                CustomUIEventBindingType.ValueChanged,
+                "#KeepOneCheckbox",
+                EventData.of("@KeepOneToggled", "#KeepOneCheckbox.Value"),
                 false
         );
 
@@ -97,6 +119,17 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
     ) {
         super.handleDataEvent(ref, store, data);
 
+        // Keep-one checkbox toggled: remember the state and refresh the max display
+        if (data.keepOneToggled != null) {
+            keepOneState = data.keepOneToggled;
+            if (selectedItemId != null) {
+                UICommandBuilder update = new UICommandBuilder();
+                update.set("#MaxQuantityLabel.Text", "/ " + computeMax(selectedItemId));
+                sendUpdate(update, false);
+            }
+            return;
+        }
+
         // Search validated (Enter key)
         if (data.query != null) {
             UICommandBuilder update = new UICommandBuilder();
@@ -116,20 +149,23 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
         if ("collect".equals(data.action)) {
             if (selectedItemId == null) return;
 
-            int requested;
-            try {
-                requested = Integer.parseInt(data.quantity.trim());
-            } catch (Exception e) {
-                return; // invalid input, ignore
-            }
+            if (data.quantity == null) return;
+            int requested = data.quantity;
+            if (requested <= 0) return;
+
+            // Keep-one: single source of truth is the server-side state,
+            // maintained by the checkbox toggle event
+            boolean keepOne = keepOneState;
+
+            // Server-side clamp: never trust the client input
+            requested = Math.min(requested, computeMax(selectedItemId));
             if (requested <= 0) return;
 
             // Fresh scan at collect time: chest contents may have changed
-            // since the page was opened (other players, hoppers, etc.)
             ChestScanner.ScanResult scan = ChestScanner.scanAround(world, blockX, blockY, blockZ);
 
             int delivered = ItemCollector.collect(
-                    scan.containers(), selectedItemId, requested, ref, store);
+                    scan.containers(), selectedItemId, requested, keepOne, ref, store);
 
             // Refresh the cache and the UI feedback
             cachedContents = ChestScanner.aggregateContents(scan.containers());
@@ -214,12 +250,12 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
 
     /** Updates the selection state and the info label. */
     private void selectItem(@Nonnull String itemId) {
-        Integer available = cachedContents.get(itemId);
-        if (available == null) return;
+        if (!cachedContents.containsKey(itemId)) return;
 
         selectedItemId = itemId;
         UICommandBuilder update = new UICommandBuilder();
-        update.set("#SelectionInfo.Text", itemId + " — available: " + available);
+        update.set("#SelectionInfo.Text", itemId);
+        update.set("#MaxQuantityLabel.Text", "/ " + computeMax(itemId));
         sendUpdate(update, false);
     }
 
@@ -232,15 +268,29 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
                                 (d, v) -> d.query = v, d -> d.query)
                         .addField(new KeyedCodec<>("@Selected", Codec.STRING),
                                 (d, v) -> d.selected = v, d -> d.selected)
+                        .addField(new KeyedCodec<>("@KeepOneToggled", Codec.BOOLEAN),
+                                (d, v) -> d.keepOneToggled = v, d -> d.keepOneToggled)
                         .addField(new KeyedCodec<>("Selected", Codec.STRING),
                                 (d, v) -> d.selected = v, d -> d.selected)
-                        .addField(new KeyedCodec<>("@Quantity", Codec.STRING),
+                        .addField(new KeyedCodec<>("@Quantity", Codec.INTEGER),
                                 (d, v) -> d.quantity = v, d -> d.quantity)
+
                         .build();
 
         public String action;
         public String query;
         public String selected;
-        public String quantity;
+        public Integer quantity;
+        public Boolean keepOneToggled;
+
+    }
+
+    /** Computes the collectable max for an item, honoring the keep-one state. */
+    private int computeMax(@Nonnull String itemId) {
+        Integer available = cachedContents.get(itemId);
+        if (available == null) return 0;
+        return keepOneState
+                ? Math.max(0, available - chestCountsByItem.getOrDefault(itemId, 0))
+                : available;
     }
 }
