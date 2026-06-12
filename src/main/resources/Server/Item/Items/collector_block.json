@@ -3,11 +3,37 @@
     "Name": "items.collector_block.name",
     "Description": "items.collector_block.description"
   },
+  "Recipe": {
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Thorium",
+        "Quantity": 40
+      },
+      {
+        "ItemId": "Ingredient_Bar_Onyxium",
+        "Quantity": 20
+      },
+      {
+        "ItemId": "Ingredient_Bar_Gold",
+        "Quantity": 20
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Categories": [
+          "Workbench_Survival"
+        ],
+        "Id": "Workbench"
+      }
+    ],
+    "TimeSeconds": 2
+  },
   "Id": "Collector_Block",
   "MaxStack": 1,
   "Categories": ["Blocks.Utility"],
   "PlayerAnimationsId": "Block",
-  "Set": "Rock_Stone",
+  "Icon": "Icons/ItemsGenerated/collector_block.png",
   "BlockType": {
     "Material": "Solid",
     "DrawType": "Cube",
@@ -28,8 +54,15 @@
         ]
       }
     },
-    "Textures": [{ "All": "BlockTextures/Rock_Stone.png" }],
-    "BlockSoundSetId": "Stone",
+    "Textures": [
+      {
+        "Up": "BlockTextures/collector_block_top.png",
+        "Down": "BlockTextures/collector_block_top.png",
+        "Sides": "BlockTextures/collector_block_side.png",
+        "Weight": 1
+      }
+    ],
+    "BlockSoundSetId": "Wood",
     "BlockBreakingDecalId": "Breaking_Decals_Rock"
   }
 }
