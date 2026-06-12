@@ -286,12 +286,15 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
 
         selectedItemId = itemId;
         UICommandBuilder update = new UICommandBuilder();
+
+        update.set("#SelectionIcon.ItemId", itemId);
         Item asset = Item.getAssetMap().getAsset(itemId);
         if (asset != null) {
             update.set("#SelectionInfo.TextSpans", asset.getTranslationMessage());
         } else {
             update.set("#SelectionInfo.Text", itemId);
         }
+
         update.set("#MaxQuantityLabel.Text", "/ " + computeMax(itemId));
         sendUpdate(update, false);
     }

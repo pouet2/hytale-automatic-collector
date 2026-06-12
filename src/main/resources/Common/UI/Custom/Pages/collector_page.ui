@@ -35,11 +35,22 @@ Group {
       Anchor: (Top: 8);
     }
 
+    $C.@PanelSeparatorFancy {}
+
     // Selected item + available quantity
-    Label #SelectionInfo {
-      Text: "No item selected";
-      Style: (FontSize: 16, TextColor: #96a9be);
-      Anchor: (Top: 8, Height: 24);
+    Group #SelectionRow {
+      LayoutMode: Left;
+      Anchor: (Top: 8, Height: 36);
+
+      ItemIcon #SelectionIcon {
+        Anchor: (Width: 32, Height: 32);
+      }
+
+      Label #SelectionInfo {
+        Text: "No item selected";
+        Style: (FontSize: 16, TextColor: #96a9be, VerticalAlignment: Center);
+        Padding: (Horizontal: 10);
+      }
     }
 
     Group #KeepOneRow {
