@@ -1,7 +1,14 @@
 {
     "Group": "com.automaticollector",
     "Name": "AutomaticCollector",
-    "Version": "0.0.1",
+    "Version": "0.1.0",
+    "Description": "Search and collect items from all nearby chests through a single block. The perfect companion to chest-based sorting systems.",
+    "Authors": [
+        {
+            "Name": "Tulsene"
+        }
+    ],
+    "Website": "https://www.curseforge.com/hytale/mods/automatic-collector",
     "ServerVersion": "*",
     "Main": "com.automaticollector.AutomaticCollectorPlugin",
     "IncludesAssetPack": true

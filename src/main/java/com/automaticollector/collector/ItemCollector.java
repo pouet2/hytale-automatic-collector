@@ -27,6 +27,8 @@ public class ItemCollector {
      * Collects up to {@code requested} items of {@code itemId} from the given
      * containers into the player's inventory.
      *
+     * @param keepOne when true, always leaves at least one matching item in
+     *                each chest so external sorting systems keep working
      * @return the quantity actually delivered to the player
      */
     public static int collect(
@@ -71,6 +73,7 @@ public class ItemCollector {
                 // Give to the player
                 ItemStackTransaction give = Player.giveItem(removed, playerRef, accessor);
                 if (!give.succeeded()) {
+                    // Player inventory is full: return everything to the chest and stop
                     container.addItemStack(removed);
                     return delivered;
                 }
@@ -80,6 +83,7 @@ public class ItemCollector {
                         - (leftover == null || leftover.isEmpty() ? 0 : leftover.getQuantity());
 
                 if (leftover != null && !leftover.isEmpty()) {
+                    // Partial fit: return the leftover, no point continuing
                     container.addItemStack(leftover);
                     delivered += given;
                     return delivered;

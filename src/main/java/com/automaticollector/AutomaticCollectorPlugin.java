@@ -1,10 +1,18 @@
 package com.automaticollector;
-import com.automaticollector.collector.CollectorBlockEntity;
 
+import com.automaticollector.collector.CollectorBlockEntity;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
+
 import java.util.logging.Level;
 
+/**
+ * Entry point of the Automatic Collector plugin.
+ *
+ * Registers the collector block interaction system. The collector block lets
+ * players search and retrieve items from all nearby chests through a custom
+ * UI, mirroring the chest discovery behavior of vanilla crafting benches.
+ */
 public class AutomaticCollectorPlugin extends JavaPlugin {
 
     private static AutomaticCollectorPlugin instance;
@@ -21,16 +29,11 @@ public class AutomaticCollectorPlugin extends JavaPlugin {
     @Override
     protected void setup() {
         getEntityStoreRegistry().registerSystem(new CollectorBlockEntity());
-        getLogger().at(Level.INFO).log("AutomaticCollector : setup !");
-    }
-
-    @Override
-    protected void start() {
-        getLogger().at(Level.INFO).log("AutomaticCollector : démarré !");
+        getLogger().at(Level.INFO).log("AutomaticCollector enabled");
     }
 
     @Override
     protected void shutdown() {
-        getLogger().at(Level.INFO).log("AutomaticCollector : arrêté !");
+        getLogger().at(Level.INFO).log("AutomaticCollector disabled");
     }
 }

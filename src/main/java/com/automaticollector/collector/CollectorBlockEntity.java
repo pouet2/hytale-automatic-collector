@@ -7,16 +7,22 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.EntityEventSystem;
 import com.hypixel.hytale.server.core.entity.entities.Player;
-import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.event.events.ecs.UseBlockEvent;
+import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import org.joml.Vector3i;
+
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-import java.util.logging.Level;
 
-import com.automaticollector.AutomaticCollectorPlugin;
-
+/**
+ * Intercepts right-clicks on the collector block and opens the collector UI
+ * for the interacting player.
+ */
 public class CollectorBlockEntity extends EntityEventSystem<EntityStore, UseBlockEvent.Pre> {
+
+    /** Runtime block id: Hytale derives it from the asset file name. */
+    private static final String COLLECTOR_BLOCK_ID = "collector_block";
 
     public CollectorBlockEntity() {
         super(UseBlockEvent.Pre.class);
@@ -36,29 +42,21 @@ public class CollectorBlockEntity extends EntityEventSystem<EntityStore, UseBloc
             @Nonnull CommandBuffer<EntityStore> buffer,
             @Nonnull UseBlockEvent.Pre event
     ) {
-        // Check that the targeted block is our collector
+        // Only react to our collector block
         if (event.getBlockType() == null) return;
-        if (!event.getBlockType().getId().equals("collector_block")) return;
+        if (!event.getBlockType().getId().equals(COLLECTOR_BLOCK_ID)) return;
 
-        // Get the player
-        Ref<EntityStore> ref = chunk.getReferenceTo(index);
-        Player player = store.getComponent(ref, Player.getComponentType());
+        Player player = store.getComponent(chunk.getReferenceTo(index), Player.getComponentType());
         if (player == null) return;
 
-        // Get the player reference component (modern replacement for getPlayerRef())
+        Ref<EntityStore> ref = chunk.getReferenceTo(index);
         PlayerRef playerRef = store.getComponent(ref, PlayerRef.getComponentType());
         if (playerRef == null) return;
 
-        AutomaticCollectorPlugin.getInstance().getLogger().at(Level.INFO)
-                .log("Click on Collector Block detected!");
-
-        // Cancel the default interaction
+        // Cancel the default interaction and open the collector UI,
+        // passing the block position so the page can scan around itself
         event.setCancelled(true);
-
-        // Get the clicked block position
-        org.joml.Vector3i blockPos = event.getTargetBlock();
-
-        // Open the UI with the collector position so it can scan around itself
+        Vector3i blockPos = event.getTargetBlock();
         player.getPageManager().openCustomPage(ref, store,
                 new CollectorUI(playerRef, player.getWorld(), blockPos.x, blockPos.y, blockPos.z));
     }

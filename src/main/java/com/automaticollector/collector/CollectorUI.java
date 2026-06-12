@@ -18,35 +18,41 @@ import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.automaticollector.AutomaticCollectorPlugin;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import it.unimi.dsi.fastutil.objects.ObjectList;
 
 import javax.annotation.Nonnull;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
-import java.util.logging.Level;
+import java.util.stream.Collectors;
 
+/**
+ * Interactive page of the collector block.
+ *
+ * Network design: a single chest scan happens when the page opens (and again
+ * at collect time for safety). Category browsing and search both filter the
+ * in-memory cache, so a typical session costs only a handful of UI events.
+ */
 public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEventData> {
 
     private final World world;
     private final int blockX, blockY, blockZ;
 
-    // Cached scan result: itemId -> total quantity. Filled once on page open.
-    // All searches filter this cache: no rescan, no extra spatial queries.
+    // Cached scan result: itemId -> total quantity across all nearby chests
     private Map<String, Integer> cachedContents = Map.of();
+    // Number of chests containing each item (used by the keep-one max)
     private Map<String, Integer> chestCountsByItem = Map.of();
-    // Hierarchical cache: category -> (itemId -> quantity), categories sorted by item count desc
-    private java.util.LinkedHashMap<String, TreeMap<String, Integer>> byCategory = new java.util.LinkedHashMap<>();
+    // Category -> (itemId -> quantity), categories sorted by item count desc
+    private LinkedHashMap<String, TreeMap<String, Integer>> byCategory = new LinkedHashMap<>();
 
-    // Currently browsed category (server-side state)
+    // Server-side UI state
     private String currentCategory = null;
-
-    // Currently selected item (server-side state)
     private String selectedItemId = null;
-
-    // Server-side state of the keep-one checkbox (default: enabled, matches the UI)
-    private boolean keepOneState = true;
+    private boolean keepOneState = true; // matches the checkbox default in the .ui
 
     public CollectorUI(@Nonnull PlayerRef playerRef, @Nonnull World world, int blockX, int blockY, int blockZ) {
         super(playerRef, CustomPageLifetime.CanDismiss, CollectorEventData.CODEC);
@@ -65,22 +71,20 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
     ) {
         commandBuilder.append("Pages/collector_page.ui");
 
-        // Single scan on page open, cached for all later filtering
-        ChestScanner.ScanResult scan = ChestScanner.scanAround(world, blockX, blockY, blockZ);
-        cachedContents = ChestScanner.aggregateContents(scan.containers());
-        Map<String, Integer> counts = new java.util.HashMap<>();
-        for (ItemContainer c : scan.containers()) {
-            java.util.Set<String> seen = new java.util.HashSet<>();
-            c.forEach((slot, stack) -> {
-                if (stack != null && !stack.isEmpty()) seen.add(stack.getItemId());
-            });
-            seen.forEach(id -> counts.merge(id, 1, Integer::sum));
-        }
-        chestCountsByItem = counts;
+        // Single scan on page open; all later filtering uses the caches
+        refreshCaches(ChestScanner.scanAround(world, blockX, blockY, blockZ));
 
-        rebuildCategoryCache();
+        commandBuilder.set("#CategoryDropdown.Entries", buildCategoryEntries());
 
-        // Checkbox to always keep at least one item in each chest
+        // Category selection -> server fills the item list
+        eventBuilder.addEventBinding(
+                CustomUIEventBindingType.ValueChanged,
+                "#CategoryDropdown",
+                EventData.of("@Category", "#CategoryDropdown.Value"),
+                false
+        );
+
+        // Keep-one toggle -> server updates the displayed max
         eventBuilder.addEventBinding(
                 CustomUIEventBindingType.ValueChanged,
                 "#KeepOneCheckbox",
@@ -96,24 +100,13 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
                 false
         );
 
-        // Collect: sends the desired quantity, read client-side at click time
+        // Collect: the desired quantity is read client-side at click time
         eventBuilder.addEventBinding(
                 CustomUIEventBindingType.Activating,
                 "#CollectButton",
                 new EventData()
                         .append("Action", "collect")
                         .append("@Quantity", "#QuantityInput.Value"),
-                false
-        );
-
-        // Populate the category dropdown
-        commandBuilder.set("#CategoryDropdown.Entries", buildCategoryEntries());
-
-        // Category selection -> server fills the item dropdown
-        eventBuilder.addEventBinding(
-                CustomUIEventBindingType.ValueChanged,
-                "#CategoryDropdown",
-                EventData.of("@Category", "#CategoryDropdown.Value"),
                 false
         );
     }
@@ -137,7 +130,7 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
             return;
         }
 
-        // Category selected: fill the item dropdown with that category's items
+        // Category selected: fill the item list with that category's items
         if (data.category != null) {
             currentCategory = data.category;
             UICommandBuilder update = new UICommandBuilder();
@@ -156,7 +149,7 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
             return;
         }
 
-        // Item selected (from dropdown or search result)
+        // Item selected from the list
         if (data.selected != null) {
             selectItem(data.selected);
             return;
@@ -164,65 +157,88 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
 
         // Collect button
         if ("collect".equals(data.action)) {
-            if (selectedItemId == null) return;
-
-            if (data.quantity == null) return;
-            int requested = data.quantity;
-            if (requested <= 0) return;
-
-            // Keep-one: single source of truth is the server-side state,
-            // maintained by the checkbox toggle event
-            boolean keepOne = keepOneState;
-
-            // Server-side clamp: never trust the client input
-            requested = Math.min(requested, computeMax(selectedItemId));
-            if (requested <= 0) return;
-
-            // Fresh scan at collect time: chest contents may have changed
-            ChestScanner.ScanResult scan = ChestScanner.scanAround(world, blockX, blockY, blockZ);
-
-            int delivered = ItemCollector.collect(
-                    scan.containers(), selectedItemId, requested, keepOne, ref, store);
-
-            // Refresh the cache and the UI feedback
-            cachedContents = ChestScanner.aggregateContents(scan.containers());
-            rebuildCategoryCache();
-            UICommandBuilder update = new UICommandBuilder();
-            UIEventBuilder events = new UIEventBuilder();
-            update.set("#SelectionInfo.Text", "Collected " + delivered + "x " + selectedItemId);
-            //update.set("#CategoryDropdown.Entries", buildCategoryEntries());
-            if (currentCategory != null) {
-                buildItemList(update, events, currentCategory);
-            }
-            update.set("#MaxQuantityLabel.Text", "/ " + computeMax(selectedItemId));
-            sendUpdate(update, events, false);
-            return;
+            handleCollect(ref, store, data);
         }
     }
 
-    /**
-     * Builds the dropdown entries from the cached scan,
-     * grouped and sorted by item category.
-     */
+    /** Validates the request, performs the transfer and refreshes the UI. */
+    private void handleCollect(
+            @Nonnull Ref<EntityStore> ref,
+            @Nonnull Store<EntityStore> store,
+            @Nonnull CollectorEventData data
+    ) {
+        if (selectedItemId == null || data.quantity == null) return;
+        int requested = data.quantity;
+        if (requested <= 0) return;
+
+        // Single source of truth, maintained by the checkbox toggle event
+        boolean keepOne = keepOneState;
+
+        // Server-side clamp: never trust the client input
+        requested = Math.min(requested, computeMax(selectedItemId));
+        if (requested <= 0) return;
+
+        // Fresh scan at collect time: chest contents may have changed
+        // since the page was opened (other players, sorting systems...)
+        ChestScanner.ScanResult scan = ChestScanner.scanAround(world, blockX, blockY, blockZ);
+
+        int delivered = ItemCollector.collect(
+                scan.containers(), selectedItemId, requested, keepOne, ref, store);
+
+        // Refresh all caches and the visible UI
+        refreshCaches(scan);
+        UICommandBuilder update = new UICommandBuilder();
+        UIEventBuilder events = new UIEventBuilder();
+        update.set("#SelectionInfo.Text", "Collected " + delivered + "x");
+        if (currentCategory != null) {
+            buildItemList(update, events, currentCategory);
+        }
+        update.set("#MaxQuantityLabel.Text", "/ " + computeMax(selectedItemId));
+        sendUpdate(update, events, false);
+    }
+
+    /** Rebuilds every cache (contents, per-chest counts, categories) from a scan. */
+    private void refreshCaches(@Nonnull ChestScanner.ScanResult scan) {
+        cachedContents = ChestScanner.aggregateContents(scan.containers());
+
+        Map<String, Integer> counts = new HashMap<>();
+        for (ItemContainer container : scan.containers()) {
+            Set<String> seen = new HashSet<>();
+            container.forEach((slot, stack) -> {
+                if (stack != null && !stack.isEmpty()) seen.add(stack.getItemId());
+            });
+            seen.forEach(id -> counts.merge(id, 1, Integer::sum));
+        }
+        chestCountsByItem = counts;
+
+        TreeMap<String, TreeMap<String, Integer>> grouped = new TreeMap<>();
+        for (Map.Entry<String, Integer> e : cachedContents.entrySet()) {
+            grouped.computeIfAbsent(lookupCategory(e.getKey()), k -> new TreeMap<>())
+                    .put(e.getKey(), e.getValue());
+        }
+        byCategory = grouped.entrySet().stream()
+                .sorted((a, b) -> Integer.compare(b.getValue().size(), a.getValue().size()))
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey, Map.Entry::getValue,
+                        (a, b) -> a, LinkedHashMap::new));
+    }
+
+    /** Builds the category dropdown entries, using official translation keys. */
     private ObjectList<DropdownEntryInfo> buildCategoryEntries() {
         ObjectList<DropdownEntryInfo> entries = new ObjectArrayList<>();
         for (Map.Entry<String, TreeMap<String, Integer>> cat : byCategory.entrySet()) {
-            entries.add(new DropdownEntryInfo(
-                    categoryLabel(cat.getKey()),
-                    cat.getKey()
-            ));
+            entries.add(new DropdownEntryInfo(categoryLabel(cat.getKey()), cat.getKey()));
         }
         return entries;
     }
 
-    /** Fills the item list with icon rows for the given category. */
-    /** Fills the item list with icon rows for the given category. */
+    /** Shows all items of a category in the list. */
     private void buildItemList(@Nonnull UICommandBuilder cb, @Nonnull UIEventBuilder eb, @Nonnull String category) {
         TreeMap<String, Integer> items = byCategory.get(category);
         fillItemList(cb, eb, items != null ? items : Map.of());
     }
 
-    /** Shows search results in the list (sorted, no arbitrary cap: the list scrolls). */
+    /** Shows search results in the list (the list scrolls, so no result cap). */
     private void buildSearchList(@Nonnull UICommandBuilder cb, @Nonnull UIEventBuilder eb, @Nonnull String query) {
         String lowerQuery = query.toLowerCase();
         TreeMap<String, Integer> matches = new TreeMap<>();
@@ -236,6 +252,7 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
         fillItemList(cb, eb, matches);
     }
 
+    /** Renders icon rows (icon + translated name + quantity) into #ItemList. */
     private void fillItemList(
             @Nonnull UICommandBuilder commandBuilder,
             @Nonnull UIEventBuilder eventBuilder,
@@ -253,6 +270,7 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
             if (asset != null) {
                 commandBuilder.set(selector + " #Name.TextSpans", asset.getTranslationMessage());
             } else {
+                // Custom server items may lack a translation: show the raw id
                 commandBuilder.set(selector + " #Name.Text", item.getKey());
             }
 
@@ -267,20 +285,7 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
         }
     }
 
-    /**
-     * Looks up the primary category of an item.
-     * Items without categories (e.g. some custom server items) fall back to "Misc"
-     * so they always stay visible to the player.
-     */
-    private String lookupCategory(String itemId) {
-        Item item = Item.getAssetMap().getAsset(itemId);
-        if (item == null) return "Misc";
-        String[] categories = item.getCategories();
-        if (categories == null || categories.length == 0) return "Misc";
-        return categories[0];
-    }
-
-    /** Updates the selection state and the info label. */
+    /** Updates the selection state, icon, name and max quantity display. */
     private void selectItem(@Nonnull String itemId) {
         if (!cachedContents.containsKey(itemId)) return;
 
@@ -299,35 +304,6 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
         sendUpdate(update, false);
     }
 
-    public static class CollectorEventData {
-        public static final BuilderCodec<CollectorEventData> CODEC =
-                BuilderCodec.builder(CollectorEventData.class, CollectorEventData::new)
-                        .addField(new KeyedCodec<>("Action", Codec.STRING),
-                                (d, v) -> d.action = v, d -> d.action)
-                        .addField(new KeyedCodec<>("@Query", Codec.STRING),
-                                (d, v) -> d.query = v, d -> d.query)
-                        .addField(new KeyedCodec<>("@Selected", Codec.STRING),
-                                (d, v) -> d.selected = v, d -> d.selected)
-                        .addField(new KeyedCodec<>("@KeepOneToggled", Codec.BOOLEAN),
-                                (d, v) -> d.keepOneToggled = v, d -> d.keepOneToggled)
-                        .addField(new KeyedCodec<>("Selected", Codec.STRING),
-                                (d, v) -> d.selected = v, d -> d.selected)
-                        .addField(new KeyedCodec<>("@Quantity", Codec.INTEGER),
-                                (d, v) -> d.quantity = v, d -> d.quantity)
-                        .addField(new KeyedCodec<>("@Category", Codec.STRING),
-                                (d, v) -> d.category = v, d -> d.category)
-
-                        .build();
-
-        public String action;
-        public String query;
-        public String selected;
-        public Integer quantity;
-        public Boolean keepOneToggled;
-        public String category;
-
-    }
-
     /** Computes the collectable max for an item, honoring the keep-one state. */
     private int computeMax(@Nonnull String itemId) {
         Integer available = cachedContents.get(itemId);
@@ -337,26 +313,49 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
                 : available;
     }
 
-    private void rebuildCategoryCache() {
-        TreeMap<String, TreeMap<String, Integer>> grouped = new TreeMap<>();
-        for (Map.Entry<String, Integer> e : cachedContents.entrySet()) {
-            grouped.computeIfAbsent(lookupCategory(e.getKey()), k -> new TreeMap<>())
-                    .put(e.getKey(), e.getValue());
-        }
-        byCategory = grouped.entrySet().stream()
-                .sorted((a, b) -> Integer.compare(b.getValue().size(), a.getValue().size()))
-                .collect(java.util.stream.Collectors.toMap(
-                        Map.Entry::getKey, Map.Entry::getValue,
-                        (a, b) -> a, java.util.LinkedHashMap::new));
+    /**
+     * Primary category of an item. Items without categories (e.g. some custom
+     * server items) fall back to "Misc" so they always stay visible.
+     */
+    private String lookupCategory(@Nonnull String itemId) {
+        Item item = Item.getAssetMap().getAsset(itemId);
+        if (item == null) return "Misc";
+        String[] categories = item.getCategories();
+        if (categories == null || categories.length == 0) return "Misc";
+        return categories[0];
     }
 
-    private LocalizableString categoryLabel(String category) {
-        // "Blocks.Rocks" -> "rocks" -> "ui.itemcategory.rocks"
+    /** Maps "Blocks.Rocks" to the official translation key "server.ui.itemcategory.rocks". */
+    private LocalizableString categoryLabel(@Nonnull String category) {
         String suffix = category.contains(".")
                 ? category.substring(category.lastIndexOf('.') + 1)
                 : category;
         return LocalizableString.fromMessageId("server.ui.itemcategory." + suffix.toLowerCase());
     }
 
+    /** Event payload decoded from the client UI bindings. */
+    public static class CollectorEventData {
+        public static final BuilderCodec<CollectorEventData> CODEC =
+                BuilderCodec.builder(CollectorEventData.class, CollectorEventData::new)
+                        .addField(new KeyedCodec<>("Action", Codec.STRING),
+                                (d, v) -> d.action = v, d -> d.action)
+                        .addField(new KeyedCodec<>("@Query", Codec.STRING),
+                                (d, v) -> d.query = v, d -> d.query)
+                        .addField(new KeyedCodec<>("Selected", Codec.STRING),
+                                (d, v) -> d.selected = v, d -> d.selected)
+                        .addField(new KeyedCodec<>("@KeepOneToggled", Codec.BOOLEAN),
+                                (d, v) -> d.keepOneToggled = v, d -> d.keepOneToggled)
+                        .addField(new KeyedCodec<>("@Quantity", Codec.INTEGER),
+                                (d, v) -> d.quantity = v, d -> d.quantity)
+                        .addField(new KeyedCodec<>("@Category", Codec.STRING),
+                                (d, v) -> d.category = v, d -> d.category)
+                        .build();
 
+        public String action;
+        public String query;
+        public String selected;
+        public Integer quantity;
+        public Boolean keepOneToggled;
+        public String category;
+    }
 }
