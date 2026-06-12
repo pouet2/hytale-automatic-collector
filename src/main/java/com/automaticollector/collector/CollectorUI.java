@@ -151,7 +151,7 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
         if (data.query != null) {
             UICommandBuilder update = new UICommandBuilder();
             UIEventBuilder events = new UIEventBuilder();
-            buildSearchResults(update, events, data.query.trim());
+            buildSearchList(update, events, data.query.trim());
             sendUpdate(update, events, false);
             return;
         }
@@ -217,14 +217,31 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
 
     /** Fills the item list with icon rows for the given category. */
     /** Fills the item list with icon rows for the given category. */
-    private void buildItemList(
+    private void buildItemList(@Nonnull UICommandBuilder cb, @Nonnull UIEventBuilder eb, @Nonnull String category) {
+        TreeMap<String, Integer> items = byCategory.get(category);
+        fillItemList(cb, eb, items != null ? items : Map.of());
+    }
+
+    /** Shows search results in the list (sorted, no arbitrary cap: the list scrolls). */
+    private void buildSearchList(@Nonnull UICommandBuilder cb, @Nonnull UIEventBuilder eb, @Nonnull String query) {
+        String lowerQuery = query.toLowerCase();
+        TreeMap<String, Integer> matches = new TreeMap<>();
+        if (!lowerQuery.isEmpty()) {
+            for (Map.Entry<String, Integer> e : cachedContents.entrySet()) {
+                if (e.getKey().toLowerCase().contains(lowerQuery)) {
+                    matches.put(e.getKey(), e.getValue());
+                }
+            }
+        }
+        fillItemList(cb, eb, matches);
+    }
+
+    private void fillItemList(
             @Nonnull UICommandBuilder commandBuilder,
             @Nonnull UIEventBuilder eventBuilder,
-            @Nonnull String category
+            @Nonnull Map<String, Integer> items
     ) {
         commandBuilder.clear("#ItemList");
-        TreeMap<String, Integer> items = byCategory.get(category);
-        if (items == null) return;
 
         int i = 0;
         for (Map.Entry<String, Integer> item : items.entrySet()) {
@@ -232,7 +249,6 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
             commandBuilder.append("#ItemList", "Pages/ItemRow.ui");
             commandBuilder.set(selector + " #Icon.ItemId", item.getKey());
 
-            // Translated display name, with raw ID fallback for custom items
             Item asset = Item.getAssetMap().getAsset(item.getKey());
             if (asset != null) {
                 commandBuilder.set(selector + " #Name.TextSpans", asset.getTranslationMessage());
@@ -262,37 +278,6 @@ public class CollectorUI extends InteractiveCustomUIPage<CollectorUI.CollectorEv
         String[] categories = item.getCategories();
         if (categories == null || categories.length == 0) return "Misc";
         return categories[0];
-    }
-
-    /**
-     * Fills the results list from a search query, filtering the cache only.
-     * Results are clickable buttons that select the item.
-     */
-    private void buildSearchResults(
-            @Nonnull UICommandBuilder commandBuilder,
-            @Nonnull UIEventBuilder eventBuilder,
-            @Nonnull String query
-    ) {
-        commandBuilder.clear("#ResultsList");
-        if (query.isEmpty()) return;
-
-        String lowerQuery = query.toLowerCase();
-        int i = 0;
-        for (Map.Entry<String, Integer> e : cachedContents.entrySet()) {
-            if (!e.getKey().toLowerCase().contains(lowerQuery)) continue;
-
-            String selector = "#ResultsList[" + i + "]";
-            commandBuilder.append("#ResultsList", "Common/TextButton.ui");
-            commandBuilder.set(selector + " #Button.Text", e.getKey() + " (x" + e.getValue() + ")");
-            eventBuilder.addEventBinding(
-                    CustomUIEventBindingType.Activating,
-                    selector + " #Button",
-                    EventData.of("Selected", e.getKey()),   // <- correction ici ("Selected" sans @)
-                    false
-            );
-            i++;
-            if (i >= 8) break; // keep the list short, the search can be refined
-        }
     }
 
     /** Updates the selection state and the info label. */

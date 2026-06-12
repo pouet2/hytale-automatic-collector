@@ -20,28 +20,20 @@ Group {
       @Anchor = (Top: 8, Width: 420);
     }
 
-    // Items of the selected category (icon + name + quantity, clickable)
-    Group #ItemList {
-        LayoutMode: TopScrolling;
-        ScrollbarStyle: $C.@DefaultScrollbarStyle;
-        FlexWeight: 1;
-        Anchor: (Top: 8);
-      }
-
     // Targeted mode: search field (validated with Enter key)
     TextField #SearchInput {
       Style: $C.@DefaultInputFieldStyle;
       Background: $C.@InputBoxBackground;
-      Anchor: (Top: 12, Width: 420, Height: 38);
+      Anchor: (Top: 8, Width: 420, Height: 38);
       Padding: (Horizontal: 10);
     }
 
-    // Search results appear here (only after pressing Enter)
-    Group #ResultsList {
-        LayoutMode: TopScrolling;
-        ScrollbarStyle: $C.@DefaultScrollbarStyle;
-        Anchor: (Top: 8, Height: 120);
-      }
+    Group #ItemList {
+      LayoutMode: TopScrolling;
+      ScrollbarStyle: $C.@DefaultScrollbarStyle;
+      FlexWeight: 1;
+      Anchor: (Top: 8);
+    }
 
     // Selected item + available quantity
     Label #SelectionInfo {
