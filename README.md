@@ -22,6 +22,20 @@ one mod sorts your items in, this one gets them out.
 - **Never destroys items**: anything that doesn't fit in your inventory goes right
   back into its chest
 
+## Bedrock Protection
+
+Players can protect their storage from collectors by walling chests with
+**bedrock**. The collector uses a line-of-sight check from its center to each
+chest center: if bedrock blocks that line, the chest is ignored.
+
+| Protected chest hidden | Mixed setup | Open chest visible |
+|---|---|---|
+| ![Chest behind bedrock is excluded](docs/images/bedrock-protection-1.png) | ![Two visible chests](docs/images/bedrock-protection-2.png) | ![Open chest is collected](docs/images/bedrock-protection-3.png) |
+
+> **Tip:** the check is line-of-sight, so a single bedrock block on the direct
+> line is enough to hide a chest from one angle. For full protection, enclose
+> the chest so no clear line remains.
+
 ## Usage
 
 1. Craft THE_Collector at a **Workbench** (Survival tab) — end-game recipe:
