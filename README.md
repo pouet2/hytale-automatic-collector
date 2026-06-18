@@ -52,5 +52,4 @@ chest center: if bedrock blocks that line, the chest is ignored.
 
 ## Status
 
-**Beta (0.1.0)** — feature-complete and tested in single player. Multiplayer
-stress-testing in progress. Report issues on the GitHub tracker!
+**Beta (0.2.0)** — Report issues on the GitHub tracker!
